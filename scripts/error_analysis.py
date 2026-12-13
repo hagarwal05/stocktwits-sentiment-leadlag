@@ -34,7 +34,7 @@ SLICES = {
     "options words (puts/calls/short)": lambda t: t.str.contains(r"\b(?:puts?|calls?|shorts?|shorting)\b",
                                                                  case=False, regex=True),
     "question": lambda t: t.str.contains(r"\?", regex=True),
-    "has link": lambda t: t.str.contains(r"\[URL\]", regex=False),
+    "has link": lambda t: t.str.contains("[URL]", regex=False),
     "irony markers (lol, lmao, /s)": lambda t: t.str.contains(r"\b(?:lol|lmao|lmfao)\b|/s\b", case=False,
                                                               regex=True),
 }
@@ -65,8 +65,8 @@ def main():
         wrong = d[~d.ok_finbert_ft].copy()
         # stratify: half wrong-on-bullish, half wrong-on-bearish, confident errors first
         wrong["conf"] = wrong.score_finbert_ft.abs()
-        sample = (wrong.sort_values("conf", ascending=False).groupby("label", group_keys=False)
-                  .apply(lambda g: g.head(300).sample(min(100, len(g)), random_state=0)))
+        top = wrong.sort_values("conf", ascending=False).groupby("label").head(300)
+        sample = pd.concat([g.sample(min(100, len(g)), random_state=0) for _, g in top.groupby("label")])
         sample = sample[["message_id", "symbol", "trading_day", "label", "score_finbert_ft"]
                         + [f"score_{m}" for m in models if m != "finbert_ft"] + ["body", "text"]]
         sample["category"] = ""
