@@ -1,0 +1,23 @@
+{
+  "base": "ProsusAI/finbert",
+  "n_train": 100000,
+  "epochs": 2,
+  "lr": 2e-05,
+  "batch_size": 32,
+  "seed": 0,
+  "base_model": "ProsusAI/finbert",
+  "history": [
+    {
+      "epoch": 1,
+      "n": 37128,
+      "accuracy": 0.7768261150614092,
+      "macro_f1": 0.7760696083075462
+    },
+    {
+      "epoch": 2,
+      "n": 37128,
+      "accuracy": 0.7912087912087912,
+      "macro_f1": 0.7912064622740875
+    }
+  ]
+}
