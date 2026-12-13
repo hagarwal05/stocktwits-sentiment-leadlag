@@ -1,0 +1,176 @@
+# Does StockTwits Sentiment Lead or Lag Price Moves?
+
+UMD CMSC723 (Fall 2026) course project: Harshil Agarwal, Hyeran Ryu, Marcus Young, Andrew Yu, Yanming Zhang.
+
+We test whether daily StockTwits investor sentiment **leads** (predicts) or **lags** (reacts to)
+stock returns, for 22 heavily discussed tickers over 2019-2022. Three ways of measuring
+sentiment are compared:
+
+1. the users' own Bullish/Bearish tags (no NLP)
+2. a generic sentiment model
+3. FinBERT fine-tuned on StockTwits posts
+
+Both lead/lag tests (cross-correlations and panel Granger tests) and next-day direction
+prediction are run against price-only baselines.
+
+How the setup answers the proposal feedback (data range, timing, chronological split, what is
+new vs. Renault 2017) is in [`docs/proposal_feedback.md`](docs/proposal_feedback.md).
+
+## Repository layout
+
+```
+configs/default.yaml      every setting: tickers, date ranges, splits, sampling, paths
+src/sentlead/             library code (imported by the scripts)
+  calendar.py             map post timestamps to NYSE trading days (after-hours/weekends roll forward)
+  stocktwits.py           anonymous access to the NYU StockTwits S3 archive
+  text.py                 post normalization (mask cashtags/URLs/mentions)
+  sentiment.py            score posts with Hugging Face models or VADER -> score in [-1, 1]
+  finetune.py             fine-tune FinBERT on Bullish/Bearish self-tags
+  features.py             aggregate posts into ticker x day features
+  models.py               majority / logistic regression / MLP direction classifiers
+  leadlag.py              cross-correlation and panel Granger lead/lag tests
+  evaluate.py             accuracy / F1 / MCC / AUC and day-block bootstrap tests
+scripts/
+  fetch_data.py           download the prepared data release (fast path)
+  download_*.py           rebuild the raw data from the original sources
+  build_dataset.py        raw downloads -> data/processed/ + results/data_summary.csv
+  finetune_finbert.py     fine-tune the extractor (GPU recommended)
+  score_posts.py          score posts with any sentiment model
+  package_data.py         maintainers: package data/processed for a GitHub release
+notebooks/
+  01_explore_data.ipynb             coverage tables, example posts, a first lead/lag look
+  02_colab_finetune_and_score.ipynb fine-tuning and scoring on a Colab GPU
+tests/                    unit tests (pytest)
+docs/                     proposal feedback notes and the verified bibliography (references.bib)
+data/, models/            generated, git-ignored
+results/                  small result tables committed for the report
+```
+
+## Pipeline status
+
+| stage | status |
+|---|---|
+| data download and processing | done |
+| price-only baselines, lead/lag tests | code in `src/sentlead/` (unit-tested), experiments to run |
+| FinBERT fine-tuning, scoring | scripts ready (`finetune_finbert.py`, `score_posts.py`) |
+| earnings event study | event table built, analysis to do |
+
+## Setup
+
+Python 3.10+ (tested on 3.12). From the repo root:
+
+```bash
+python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -r requirements.txt                       # exact tested versions
+pip install -e .                                      # makes `import sentlead` work
+pytest -q                                             # 10 tests, ~30 s
+```
+
+On Google Colab, skip `requirements.txt` (keep Colab's own torch build) and run
+`pip install -e .` after cloning.
+
+## Getting the data
+
+There are two options.
+
+### Option A: download the prepared data (recommended, ~1 min)
+
+```bash
+python scripts/fetch_data.py          # pulls the `data-v1` GitHub release into data/
+python scripts/download_benchmarks.py # labeled sentiment test sets (third-party licenses, not re-hosted)
+```
+
+### Option B: rebuild everything from the original sources (~1-1.5 h, network-bound)
+
+No accounts or API keys are needed for any step.
+
+| step | command | source | time | output |
+|---|---|---|---|---|
+| 1 | `python scripts/download_prices.py` | Yahoo Finance | 1 min | `data/prices/prices_daily.csv` |
+| 2 | `python scripts/download_stocktwits.py --step meta` | NYU StockTwits archive, S3 | ~15 min, streams 26 GB | `data/stocktwits/meta/` (0.5 GB) |
+| 3 | `python scripts/download_stocktwits.py --step text` | same | ~45-60 min, streams 46 GB | `data/stocktwits/text/` |
+| 4 | `python scripts/download_events.py` | SEC EDGAR | 2 min | `data/events/earnings_events.csv` |
+| 5 | `python scripts/download_benchmarks.py` | HF Hub / GitHub | 1 min | `data/benchmarks/` |
+| 6 | `python scripts/build_dataset.py` | local | 3 min | `data/processed/`, `results/data_summary.csv` |
+
+Steps 2-3 stream the archive's CSV files (it is not partitioned by ticker) and keep only
+matching rows, so disk use stays around 1 GB. Both steps resume if interrupted. Use
+`--workers N` to fit your bandwidth and RAM (about 0.7 GB per worker).
+
+### Data sources
+
+| data | source | coverage used | notes |
+|---|---|---|---|
+| StockTwits posts | NYU StockTwits archive, `s3://stocktwits-nyu` (us-west-2, public). README: https://stocktwits-nyu.s3.us-west-2.amazonaws.com/dataset/README.md. Paper: Li, Al Ansari & Kaufman (2025), *J. Quantitative Description: Digital Media* 5, doi:10.51685/jqd.2025.020 | 2018-01-01 to 2022-12-31 | Anonymous user id, UTC timestamp, Bullish/Bearish tag, cashtags, text. Terms: "no restrictions on the use of this data; attribution of original source is requested." |
+| Daily prices | Yahoo Finance via `yfinance` (falls back to Yahoo's chart endpoint) | 2017-12 to 2023-01 | Split- and dividend-adjusted. |
+| Earnings releases | SEC EDGAR submissions API, 8-K item 2.02 | 2018 to Jan 2023 | Acceptance time to the second, which sets the reaction day. |
+| Financial PhraseBank | `takala/financial_phrasebank` (official zip) | - | CC BY-NC-SA 3.0. Evaluation only; ProsusAI/finbert was trained on it. |
+| FiQA-2018 posts | `pauri32/fiqa-2018` | - | Evaluation only. |
+| SemEval-2017 Task 5 microblog test set | text copy in GitHub `Mozzie91/Semeval_Headlines` | - | The official release has IDs only. Evaluation only; not redistributed. |
+| StockEmotions | GitHub `adlnlp/StockEmotions` | 2020 | Self-tagged StockTwits posts. Evaluation only (inside the study period). |
+
+### Processed files (`data/processed/`)
+
+| file | rows | one row per | key columns |
+|---|---|---|---|
+| `panel_counts.parquet` | ~27k | ticker x trading day, 2018-2022 | `n_posts`, `n_bull`, `n_bear`, `bull_ratio`, `bullishness`, `tag_disagreement`, `ret` (same window), `ret_next`, `y_up` (target), `log_volume`, `mkt_ret`, `split` |
+| `posts.parquet` | ~3.7M | (post, ticker), study period, at most 200 per ticker-day | `created_at` (UTC), `trading_day`, `in_session`, `self_label` (+1/-1/NaN), `text` (normalized), `body` (raw), `split` |
+| `extractor_train.parquet` / `extractor_dev.parquet` | ~215k / ~37k | 2018 tagged post (balanced; train Jan-Oct, dev Nov-Dec) | `text`, `label` (1 Bullish, 0 Bearish) |
+
+Post text is normalized before it reaches any model: cashtags become `$TICKER`, links `[URL]`
+and mentions `@USER`, and posts with fewer than 3 real words are dropped. The raw text is kept
+in `body`.
+
+## Experimental design
+
+- **Windows and alignment.** Each post is assigned to trading day *t* if it was made after the
+  previous close and at or before day *t*'s close (16:00 ET, NYSE calendar, half days and
+  daylight saving handled). After-hours and weekend posts roll forward to the next trading day.
+  Return `r[t]` is close-to-close over the same interval.
+- **Prediction target.** At the close of day *t*, using posts up to and including day *t*,
+  predict whether `r[t+1] > 0`.
+- **Chronological split.**
+
+  | split | dates | use |
+  |---|---|---|
+  | extractor train / dev | 2018 | fine-tune FinBERT |
+  | train | 2019-2020 | fit the direction classifiers |
+  | val | 2021 | tune hyperparameters |
+  | test | 2022 | touched once |
+
+- **Baselines.**
+  1. Majority class.
+  2. Logistic regression on price-only features (lagged returns, volume, market return).
+  3. The same classifier with features from a generic sentiment model
+     (`cardiffnlp/twitter-roberta-base-sentiment-latest`; VADER as a lexicon floor).
+
+  We also use a no-NLP baseline, the daily self-tagged bullish ratio.
+- **Proposed model.** `ProsusAI/finbert` with a new 2-class head, fine-tuned on 2018 Bullish/Bearish
+  self-tags with cashtags masked. Its daily aggregates (mean, max, slope, dispersion) feed a
+  logistic regression or MLP together with the price features.
+- **Lead/lag.** Within-ticker cross-correlations `corr(sent[t], r[t+k])` for k = -5..5, with
+  standard errors clustered by day, and panel Granger tests in both directions with ticker fixed
+  effects.
+- **Earnings events.** Hourly post volume and sentiment around SEC-timestamped earnings releases,
+  split by good/bad reaction (|abnormal return| ≥ 3%).
+
+## Compute
+
+Scoring the ~3.8M sampled posts with one BERT-size model takes about 1.6 h on an Apple M3 Pro
+(MPS, fp16, measured) and an estimated 20-40 min on a Colab T4. Everything else runs on a laptop
+CPU in minutes. `sentiment.py` uses CUDA, then MPS, then CPU, whichever is available.
+
+## Troubleshooting
+
+- **yfinance reports "possibly delisted" for every ticker.** That's a network or SSL problem,
+  not a delisting. `download_prices.py` then falls back to Yahoo's chart endpoint automatically.
+  On a network with a TLS-inspecting proxy, `pip install truststore` and add
+  `import truststore; truststore.inject_into_ssl()` at the top of the script, or use another network.
+- **Out of memory during step 3.** Lower `--workers`.
+- **Step 2 or 3 was interrupted.** Re-run the same command. Finished part files are skipped.
+
+## Citation of data and prior work
+
+The bibliography for the report is in [`docs/references.bib`](docs/references.bib) (34 entries,
+each checked against its DOI, ACL Anthology or arXiv record). Please cite the StockTwits archive
+(Li, Al Ansari & Kaufman, 2025) whenever the data is used.

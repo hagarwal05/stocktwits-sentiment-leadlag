@@ -1,0 +1,20 @@
+# Exact versions the pipeline was tested with (Python 3.12, macOS arm64, Dec 2026).
+# `pip install -e .` uses the looser ranges in pyproject.toml (e.g. on Colab, keep Colab's torch).
+accelerate==1.16.0
+datasets==5.2.0
+huggingface-hub==2.7.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+pandas-market-calendars==5.7.1
+pyarrow==26.0.1
+pytest==9.2.0
+pyyaml==6.0.4
+requests==2.34.2
+scikit-learn==1.10.0
+statsmodels==0.15.0
+torch==2.15.0
+tqdm==4.70.1
+transformers==5.27.1
+vaderSentiment==3.3.2
+yfinance==1.8.0

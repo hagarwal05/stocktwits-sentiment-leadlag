@@ -1,0 +1,52 @@
+# Single source of truth for data and experiment settings. All scripts read this file.
+
+paths:
+  data: data                      # everything under data/ is generated (git-ignored)
+  stocktwits: data/stocktwits
+  prices: data/prices
+  events: data/events
+  logs: data/logs
+  benchmarks: data/benchmarks
+  processed: data/processed
+  models: models
+  results: results
+
+stocktwits:
+  # NYU StockTwits archive (Li, Al Ansari & Kaufman, 2025), public S3 bucket, no AWS account needed.
+  bucket_url: https://stocktwits-nyu.s3.us-west-2.amazonaws.com
+  prefix: dataset/v1/data/csv
+  start: "2018-01-01"             # UTC, inclusive. 2018 = extractor training period
+  end: "2023-01-01"               # UTC, exclusive. 2019-2022 = lead/lag study period
+  workers: 8                      # parallel file downloads
+
+# 22 tickers: heavily discussed on StockTwits, listed for all of 2019-2022, and a mix of
+# mega-caps (where Renault 2020 finds no daily predictability) and retail/meme names.
+# Every ticker except GME/AMC had >= 20 posts on >= 99% of 2019-2022 trading days.
+# META covers Facebook: the archive already maps the old $FB cashtag to META.
+# ROKU was dropped: Yahoo now returns only a 2026 listing for that symbol (no 2019-2022 prices).
+tickers: [SPY, QQQ, AAPL, TSLA, AMD, AMZN, NVDA, META, MSFT, NFLX, GOOGL,
+          BABA, NIO, BA, DIS, SHOP, SNAP, F, BB, PLUG, GME, AMC]
+# Extra tickers kept in the post metadata (not in the study panel) so the panel can be changed
+# later without re-downloading the archive. Text is only fetched for `tickers`.
+extra_tickers: [INTC, MU, PYPL, SQ, XYZ, TLRY, SPCE, PLTR, NOK, UBER, IWM, DIA, ROKU, TWTR, PFE, MRNA]
+market_ticker: SPY                # benchmark for abnormal returns
+
+periods:
+  extractor_train: ["2018-01-01", "2018-10-31"]   # FinBERT fine-tuning on self-tags
+  extractor_dev:   ["2018-11-01", "2018-12-31"]   # extractor early stopping / model choice
+  # Lead/lag study, split chronologically (no shuffling across time):
+  train: ["2019-01-01", "2020-12-31"]
+  val:   ["2021-01-01", "2021-12-31"]
+  test:  ["2022-01-01", "2022-12-31"]
+
+prices:
+  start: "2017-12-01"             # a little before the first post so returns/lags exist
+  end: "2023-01-31"
+
+sample:
+  cap_per_ticker_day: 200         # max posts scored per (ticker, trading day); seeded random sample
+  extractor_per_class: 150000     # 2018 Bullish / Bearish posts kept for fine-tuning (each)
+  seed: 0
+
+sec:
+  user_agent: "CMSC723 course project research@umd.edu"   # SEC requires a descriptive User-Agent
