@@ -16,41 +16,51 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-
-def _slope(hours: np.ndarray, scores: np.ndarray, min_posts: int = 5) -> float:
-    """OLS slope of score on post time (hours), i.e. is sentiment rising into the close?"""
-    if len(scores) < min_posts or np.ptp(hours) == 0:
-        return np.nan
-    return float(np.polyfit(hours, scores, 1)[0])
+MIN_POSTS_SLOPE = 5
 
 
 def daily_features(posts: pd.DataFrame, score_cols: list[str]) -> pd.DataFrame:
-    posts = posts.dropna(subset=["trading_day"]).copy()
-    posts["hours"] = pd.to_datetime(posts["created_at"], utc=True).astype("int64") / 3.6e12
-    g = posts.groupby(["symbol", "trading_day"], sort=True)
-
-    out = pd.DataFrame({
-        "n_posts": g.size(),
-        "n_bull": g["self_label"].apply(lambda s: (s == 1).sum()),
-        "n_bear": g["self_label"].apply(lambda s: (s == -1).sum()),
-        "tag_disagreement": g["self_label"].std(ddof=0),
+    keys = ["symbol", "trading_day"]
+    posts = posts.dropna(subset=["trading_day"])
+    hours = pd.to_datetime(posts["created_at"], utc=True).dt.as_unit("ns").astype("int64").to_numpy() / 3.6e12
+    d = pd.DataFrame({
+        "symbol": posts["symbol"].astype(str).to_numpy(),
+        "trading_day": posts["trading_day"].to_numpy(),
+        "bull": (posts["self_label"] == 1).to_numpy(dtype=float),
+        "bear": (posts["self_label"] == -1).to_numpy(dtype=float),
+        "hours": hours,
     })
-    tagged = out["n_bull"] + out["n_bear"]
-    out["bull_ratio"] = out["n_bull"] / tagged.replace(0, np.nan)
+    for col in score_cols:
+        d[col] = posts[col].to_numpy(dtype=float)
+    g = d.groupby(keys, sort=True)
+
+    out = g.agg(n_posts=("hours", "size"), n_bull=("bull", "sum"), n_bear=("bear", "sum"))
+    out["bull_ratio"] = out["n_bull"] / (out["n_bull"] + out["n_bear"]).replace(0, np.nan)
+    out["tag_disagreement"] = 2 * np.sqrt(out["bull_ratio"] * (1 - out["bull_ratio"]))
     out["bullishness"] = np.log((1 + out["n_bull"]) / (1 + out["n_bear"]))
     out["log_posts"] = np.log1p(out["n_posts"])
 
+    # Within-window OLS slope of score on time (per hour): is sentiment rising into the close?
+    # Computed from grouped sums after centering time within each group.
+    d["h"] = d["hours"] - g["hours"].transform("mean")
     for col in score_cols:
         m = col.removeprefix("score_")
-        out[f"{m}_mean"] = g[col].mean()
-        out[f"{m}_max"] = g[col].max()
-        out[f"{m}_std"] = g[col].std(ddof=0)
-        out[f"{m}_slope"] = g.apply(lambda d, c=col: _slope(d["hours"].to_numpy(), d[c].to_numpy()))
+        ok = d[col].notna()
+        x = d.loc[ok, ["h", col]].assign(hs=lambda t: t["h"] * t[col], hh=lambda t: t["h"] ** 2)
+        x[keys] = d.loc[ok, keys]
+        s = x.groupby(keys)
+        sums = s[["h", col, "hs", "hh"]].sum()
+        n = s.size()
+        cov = sums["hs"] - sums["h"] * sums[col] / n
+        var = sums["hh"] - sums["h"] ** 2 / n
+        slope = (cov / var.where(var > 0)).where(n >= MIN_POSTS_SLOPE)
+        out[f"{m}_mean"] = s[col].mean()
+        out[f"{m}_max"] = s[col].max()
+        out[f"{m}_std"] = s[col].std(ddof=0)
+        out[f"{m}_slope"] = slope
 
     out = out.reset_index()
     # Abnormal attention: today's log volume minus the ticker's trailing 20-day mean (past only).
-    trailing = out.groupby("symbol")["log_posts"].transform(
-        lambda s: s.shift(1).rolling(20, min_periods=5).mean()
-    )
+    trailing = out.groupby("symbol")["log_posts"].transform(lambda s: s.shift(1).rolling(20, min_periods=5).mean())
     out["abn_posts"] = out["log_posts"] - trailing
     return out
