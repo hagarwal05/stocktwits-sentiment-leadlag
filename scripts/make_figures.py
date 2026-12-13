@@ -133,8 +133,12 @@ def fig_prediction(cfg, out):
     ax.axvline(0, color=AXIS, lw=0.8)
     ax.errorbar(c.acc_diff * 100, c.index, xerr=[(c.acc_diff - c.ci_low) * 100, (c.ci_high - c.acc_diff) * 100],
                 fmt="o", color=SERIES["self_tags"], ms=5, mec=SURFACE, mew=1.2, elinewidth=1.4, capsize=0)
-    ax.set_yticks(c.index, [f.replace("tags+", "tags + ") for f in c.features])
-    ax.set_xlabel("test accuracy minus price-only baseline (percentage points, 95% CI over days)")
+    def name(f):
+        parts = ["Self-tags" if p == "tags" else LABELS[p] for p in f.split("+")]
+        return "price + " + " + ".join(parts)
+    ax.set_yticks(c.index, [name(f) for f in c.features])
+    ax.set_xlabel("2022 test accuracy minus price-only logistic baseline\n"
+                  "(percentage points, 95% CI from a day-block bootstrap)")
     ax.grid(axis="y", visible=False)
     save(fig, out, "fig5_prediction")
 
