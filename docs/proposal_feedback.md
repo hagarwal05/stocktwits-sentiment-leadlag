@@ -27,9 +27,10 @@ coverage through 2022-12-31 (checked day by day). We use:
 GME and AMC had at least 20 posts on at least 99.9% of trading days (the median ticker has
 about 400 posts per day). GME and AMC are thin before mid-2020 (20+ posts on 94% and 90% of
 days), so we report them separately as a "meme" group. For scoring we keep a seeded random
-sample of at most 200 posts per (ticker, trading day): 3.78M posts. Count-based features
-(volume, bull/bear ratio, disagreement) use **all** posts, not the sample. This is the "15-25 tickers x ~3 years" scale the TA suggested
-(22 x 1,008 ≈ 22k ticker-days).
+sample of at most 200 posts per (ticker, trading day): 3.99M (post, ticker) pairs, of which 3.55M
+remain after dropping posts with fewer than 3 real words. Count-based features (volume,
+bull/bear ratio, disagreement) use **all** posts, not the sample. This matches the scale the TA
+suggested, 15-25 tickers over about 3 years (22 x 1,008 ≈ 22k ticker-days).
 
 **Known data caveat:** posts deleted before the scrape are missing. That is about 4% normally,
 rising to 12-25% from July 2020 to May 2021 (archive paper, and our own id-gap check). We flag
@@ -76,11 +77,11 @@ real distribution shift that we'll discuss in the results.
 
 **Intraday events.** We built an event table of about 330 quarterly earnings releases (17
 US-listed tickers, 2018 to Jan 2023) from SEC EDGAR 8-K item 2.02 filings. Each filing's
-`acceptanceDateTime` gives the release time to the second (`data/events/earnings_events.csv`). Each event gets a reaction day (an
-after-close release moves the next session) and a good/bad label from the reaction-day return
-minus SPY (|AR| ≥ 3%). Because post timestamps are to the second, the text side can be
-studied at hourly resolution around each release. The price side is daily, because Yahoo only
-serves 30-min bars for the last 60 days. A free 1-minute bar mirror on the Hugging Face Hub
+`acceptanceDateTime` gives the release time to the second (`data/events/earnings_events.csv`).
+Each event gets a reaction day (an after-close release moves the next session) and a good/bad
+label from the reaction-day return minus SPY (|AR| ≥ 3%). Because post timestamps are to the
+second, the text side can be studied at hourly resolution around each release. The price side
+is daily, because Yahoo only serves 30-min bars for the last 60 days. A free 1-minute bar mirror on the Hugging Face Hub
 (`ggaddam/OHLCV-1m`, sourced from Finnhub, no stated license) covers 2019-2021 and could support
 an intraday price extension. We left it optional because of the license question.
 
@@ -114,7 +115,8 @@ an intraday price extension. We left it optional because of the license question
    message IDs, cashtags and scores only, because Twitter/StockTwits terms forbid sharing the
    text, and rehydrating it needs API keys that are no longer issued. We train FinBERT on 2018
    StockTwits self-tags instead (about 1.7M tagged posts exist that year for large-cap tickers;
-   we sample up to 150k per class). A 672-message copy of the SemEval test set that includes the
+   after balancing and de-duplication we have 214,532 training posts from Jan-Oct and 37,128 dev
+   posts from Nov-Dec 2018). A 672-message copy of the SemEval test set that includes the
    text is used only as an **external evaluation** set, and is not redistributed.
 2. **The PhraseBank fine-tuning step is already done.** `ProsusAI/finbert` (Araci 2019) is FinBERT
    fine-tuned on Financial PhraseBank, so we start from that checkpoint. Since it was trained on
@@ -133,10 +135,10 @@ an intraday price extension. We left it optional because of the license question
    - Prices are split- and dividend-adjusted (TSLA 5:1 and AAPL 4:1 on 2020-08-31, and others).
      Features use returns and log-volume changes, never raw levels.
 6. **Compute.** Measured on an Apple M3 Pro, ProsusAI/finbert scores about 665 posts/s with
-   MPS, fp16 and length-sorted batches. That is about 1.6 h for the 3.8M sampled posts per model.
+   MPS, fp16 and length-sorted batches. That is about 1.5 h for the 3.55M sampled posts per model.
    CPU only is about 190 posts/s. A Colab T4 should be about 1,500-3,000 posts/s, roughly
-   20-40 min per model (an estimate, not measured). Fine-tuning on ~250k posts for 2 epochs is an
-   estimated 20-40 min on a T4. Every script writes its outputs to disk, so a dropped Colab
+   20-40 min per model (an estimate, not measured). Fine-tuning on 100k posts for 2 epochs (the
+   default) is an estimated 10-15 min on a T4. Every script writes its outputs to disk, so a dropped Colab
    session loses at most the current step.
 
 ## Corrections to the proposal's references

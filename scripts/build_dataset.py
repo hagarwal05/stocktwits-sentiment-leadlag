@@ -83,22 +83,26 @@ def main():
     panel.to_parquet(out / "panel_counts.parquet", index=False)
     print(f"panel_counts: {len(panel):,} ticker-days")
 
+    # Keep exactly the sampled (post, ticker) pairs chosen in download_stocktwits.py
+    # (<= cap per ticker-day), not every ticker a sampled post happens to mention.
+    sel = pd.read_parquet(cfg["paths"]["stocktwits"] / "text_selection.parquet")
     text = read_parts(cfg["paths"]["stocktwits"] / "text", TEXT_SCHEMA).drop_duplicates("message_id")
-    posts = meta.merge(text, on="message_id", how="inner")
+    meta["symbol"] = meta["symbol"].astype(str)
+    posts = meta.merge(sel.drop_duplicates(["message_id", "symbol", "purpose"]), on=["message_id", "symbol"])
+    posts = posts.merge(text, on="message_id", how="inner")
     del meta, text
-    posts["symbol"] = posts["symbol"].astype(str)
     posts["text"] = posts.body.map(clean_post)
     posts = posts[posts.text.map(is_informative)]
     posts["split"] = split_of(posts.trading_day, per)
     cols = ["message_id", "user_id", "created_at", "symbol", "trading_day", "in_session", "self_label",
             "is_reply", "n_symbols", "split", "body", "text"]
-    study = posts[posts.split.isin(["train", "val", "test"])]
+    study = posts[(posts.purpose == "study") & posts.split.isin(["train", "val", "test"])]
     study[cols].to_parquet(out / "posts.parquet", index=False)
     print(f"posts (study period, with text): {len(study):,}")
 
     # 2018 self-tagged posts for fine-tuning: one row per message, duplicate texts removed,
     # balanced Bullish/Bearish by downsampling the larger (bullish) class.
-    ext = posts[posts.split.isin(["extractor_train", "extractor_dev"]) & posts.self_label.notna()]
+    ext = posts[(posts.purpose == "extractor") & posts.split.isin(["extractor_train", "extractor_dev"])]
     ext = ext.drop_duplicates("message_id").drop_duplicates("text")
     ext = ext.assign(label=(ext.self_label == 1).astype(int))
     for name in ["extractor_train", "extractor_dev"]:

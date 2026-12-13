@@ -85,8 +85,9 @@ def step_meta(cfg, workers):
     _run(_meta_part, jobs, workers, "meta")
 
 
-def select_text_ids(cfg) -> np.ndarray:
-    """Message ids whose text we need: capped study-period sample + tagged extractor-period posts."""
+def select_posts(cfg) -> pd.DataFrame:
+    """(message_id, symbol, purpose) pairs whose text we need: a capped random sample per
+    (ticker, trading day) in the study period ("study") + tagged 2018 posts ("extractor")."""
     out, per, smp = cfg["paths"]["stocktwits"], cfg["periods"], cfg["sample"]
     meta = read_parts(out / "meta", META_SCHEMA, columns=["message_id", "created_at", "sentiment", "symbol"],
                       symbols=cfg["tickers"])
@@ -107,14 +108,19 @@ def select_text_ids(cfg) -> np.ndarray:
                  .groupby("sentiment", observed=True).head(smp["extractor_per_class"]))
     print(f"[text] study posts {study.message_id.nunique():,} -> sampled {sample.message_id.nunique():,}; "
           f"extractor-period tagged posts {extractor.message_id.nunique():,}")
-    return np.unique(np.concatenate([sample.message_id.to_numpy(), extractor.message_id.to_numpy()]).astype("int64"))
+    return pd.concat([
+        sample[["message_id", "symbol"]].assign(purpose="study"),
+        extractor[["message_id", "symbol"]].assign(purpose="extractor"),
+    ], ignore_index=True).astype({"symbol": str})
 
 
 def step_text(cfg, workers):
     st, out = cfg["stocktwits"], cfg["paths"]["stocktwits"]
-    ids_path = out / "text_ids.npy"
+    sel_path, ids_path = out / "text_selection.parquet", out / "text_ids.npy"
+    if not sel_path.exists():
+        select_posts(cfg).to_parquet(sel_path, index=False)
     if not ids_path.exists():
-        np.save(ids_path, select_text_ids(cfg))
+        np.save(ids_path, np.unique(pd.read_parquet(sel_path).message_id.to_numpy().astype("int64")))
     ids = np.load(ids_path)
     index = build_index(st["bucket_url"], st["prefix"], "messages", out / "index_messages.json")
     files = select_files(index, int(ids.min()), int(ids.max()))

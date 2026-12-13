@@ -80,7 +80,7 @@ python scripts/fetch_data.py          # pulls the `data-v1` GitHub release into 
 python scripts/download_benchmarks.py # labeled sentiment test sets (third-party licenses, not re-hosted)
 ```
 
-### Option B: rebuild everything from the original sources (~1-1.5 h, network-bound)
+### Option B: rebuild everything from the original sources (~1 h, network-bound)
 
 No accounts or API keys are needed for any step.
 
@@ -88,7 +88,7 @@ No accounts or API keys are needed for any step.
 |---|---|---|---|---|
 | 1 | `python scripts/download_prices.py` | Yahoo Finance | 1 min | `data/prices/prices_daily.csv` |
 | 2 | `python scripts/download_stocktwits.py --step meta` | NYU StockTwits archive, S3 | ~15 min, streams 26 GB | `data/stocktwits/meta/` (0.5 GB) |
-| 3 | `python scripts/download_stocktwits.py --step text` | same | ~45-60 min, streams 46 GB | `data/stocktwits/text/` |
+| 3 | `python scripts/download_stocktwits.py --step text --workers 5` | same | ~40 min, streams 46 GB | `data/stocktwits/text/` (0.2 GB) |
 | 4 | `python scripts/download_events.py` | SEC EDGAR | 2 min | `data/events/earnings_events.csv` |
 | 5 | `python scripts/download_benchmarks.py` | HF Hub / GitHub | 1 min | `data/benchmarks/` |
 | 6 | `python scripts/build_dataset.py` | local | 3 min | `data/processed/`, `results/data_summary.csv` |
@@ -113,9 +113,9 @@ matching rows, so disk use stays around 1 GB. Both steps resume if interrupted. 
 
 | file | rows | one row per | key columns |
 |---|---|---|---|
-| `panel_counts.parquet` | ~27k | ticker x trading day, 2018-2022 | `n_posts`, `n_bull`, `n_bear`, `bull_ratio`, `bullishness`, `tag_disagreement`, `ret` (same window), `ret_next`, `y_up` (target), `log_volume`, `mkt_ret`, `split` |
-| `posts.parquet` | ~3.7M | (post, ticker), study period, at most 200 per ticker-day | `created_at` (UTC), `trading_day`, `in_session`, `self_label` (+1/-1/NaN), `text` (normalized), `body` (raw), `split` |
-| `extractor_train.parquet` / `extractor_dev.parquet` | ~215k / ~37k | 2018 tagged post (balanced; train Jan-Oct, dev Nov-Dec) | `text`, `label` (1 Bullish, 0 Bearish) |
+| `panel_counts.parquet` | 27,523 | ticker x trading day, 2018-2022 | `n_posts`, `n_bull`, `n_bear`, `bull_ratio`, `bullishness`, `tag_disagreement`, `ret` (same window), `ret_next`, `y_up` (target), `log_volume`, `mkt_ret`, `split` |
+| `posts.parquet` | 3.55M | (post, ticker), study period, at most 200 per ticker-day | `created_at` (UTC), `trading_day`, `in_session`, `self_label` (+1/-1/NaN), `text` (normalized), `body` (raw), `split` |
+| `extractor_train.parquet` / `extractor_dev.parquet` | 214,532 / 37,128 | 2018 tagged post (balanced; train Jan-Oct, dev Nov-Dec) | `text`, `label` (1 Bullish, 0 Bearish) |
 
 Post text is normalized before it reaches any model: cashtags become `$TICKER`, links `[URL]`
 and mentions `@USER`, and posts with fewer than 3 real words are dropped. The raw text is kept
@@ -156,8 +156,9 @@ in `body`.
 
 ## Compute
 
-Scoring the ~3.8M sampled posts with one BERT-size model takes about 1.6 h on an Apple M3 Pro
-(MPS, fp16, measured) and an estimated 20-40 min on a Colab T4. Everything else runs on a laptop
+Scoring the 3.55M sampled posts with one BERT-size model takes about 1.5 h on an Apple M3 Pro
+(MPS, fp16, measured throughput) and an estimated 20-40 min on a Colab T4. Fine-tuning FinBERT
+on 100k posts for 2 epochs is an estimated 10-15 min on a T4. Everything else runs on a laptop
 CPU in minutes. `sentiment.py` uses CUDA, then MPS, then CPU, whichever is available.
 
 ## Troubleshooting
