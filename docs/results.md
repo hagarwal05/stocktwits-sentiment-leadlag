@@ -116,9 +116,10 @@ the 20k study-period tagged posts, by post type:
   reads "This is the most bullish I have been in years! 🚀🚀🚀", or one tagged Bullish saying
   "will close my puts tomorrow" (closing a bearish bet).
 
-## 5. Lead/lag and prediction with model sentiment (FinBERT fine-tuned, VADER)
+## 5. Lead/lag and prediction with model sentiment
 
-Generic RoBERTa and zero-shot FinBERT rows will be added when their scoring finishes.
+Daily mean of each model's post scores (fine-tuned FinBERT, zero-shot FinBERT, generic
+Twitter RoBERTa, VADER), on the same panel as sections 1-2.
 
 **Cross-correlation, 2019-2021, corr(daily mean score[t], r[t+k]):**
 
@@ -126,33 +127,57 @@ Generic RoBERTa and zero-shot FinBERT rows will be added when their scoring fini
 |---|---|---|---|---|---|
 | self-tags | .037 | .121 | .266 | -.026 | -.021 |
 | FinBERT fine-tuned | .078 | .181 | .293 | -.010 | -.012 |
+| FinBERT zero-shot | .095 | .197 | .317 | -.004 | .001 |
+| generic (Twitter RoBERTa) | .091 | .197 | .324 | -.004 | .006 |
 | VADER | .068 | .137 | .183 | .003 | .012 |
 
-- The fine-tuned model's daily sentiment tracks returns more closely than the users' own tags
-  (k = 0: .293 vs .266; k = -1: .181 vs .121), because it also covers the ~55% of posts with no
-  tag. Its lagging pattern is even clearer.
-- Granger tests (3 lags): returns → FinBERT sentiment p < 1e-4 in every sample. FinBERT
-  sentiment → returns p = 0.017 in 2019-2021, with lag coefficients +0.012, -0.020, -0.001. That
-  is small and mixed in sign, the same as the self-tags, and p = 0.43 in 2022.
-- VADER → returns: p = 0.998 (2019-2021).
+- Every text model's daily sentiment tracks same-day and previous-day returns more closely
+  than the users' own tags, because the models also cover the ~55% of posts with no tag.
+  For every model, the correlation with the *next* day's return is between -0.01 and +0.01.
+- The models that are worse at recovering users' labels (zero-shot FinBERT, generic; section 4)
+  track same-day returns slightly *more* closely than the fine-tuned model (.32 vs .29). A
+  plausible reading is that they pick up generic positive/negative tone ("great day",
+  "ouch"), which reacts to price moves directly. The fine-tuned model is trained to recover a
+  poster's *position*, which is stickier. This is a hypothesis; we haven't tested it.
+- Granger tests (3 lags, `results/leadlag_granger.csv`):
 
-**Next-day direction, 2022 test year** (`results/prediction_vs_price.csv`, change in test
-accuracy vs the price-only model of the same classifier, 95% day-block bootstrap CI):
+  | measure | returns → sentiment, 2019-21 | sentiment → returns, 2019-21 | sentiment → returns, 2022 |
+  |---|---|---|---|
+  | self-tags | p = .002 | p = .006 | p = .31 |
+  | FinBERT fine-tuned | p < 1e-4 | p = .017 | p = .43 |
+  | FinBERT zero-shot | p = .002 | p = .19 | p = .15 |
+  | generic | p = .0001 | p = .18 | p = .70 |
+  | VADER | p = .002 | p = .998 | p = .16 |
+
+  Returns → sentiment is significant for every measure in every sample. Sentiment → returns
+  reaches p < .05 only for the two label-based measures (self-tags and the model trained on
+  them) in 2019-2021. Their lag coefficients are small and change sign (FinBERT fine-tuned:
+  +0.012, -0.020, -0.001), and neither holds in 2022.
+
+**Next-day direction, 2022 test year** (`results/prediction_vs_price.csv`; change in test
+accuracy vs the price-only model of the same classifier, with 95% day-block bootstrap CI):
 
 | features | logistic | MLP |
 |---|---|---|
 | price + self-tags | +0.2 pts [-1.2, +1.5] | -0.1 [-1.9, +1.9] |
 | price + FinBERT fine-tuned | -0.1 [-1.1, +0.8] | -1.5 [-3.9, +0.9] |
 | price + self-tags + FinBERT fine-tuned | +0.2 [-1.3, +1.6] | +1.6 [-0.2, +3.5] |
+| price + FinBERT zero-shot | -0.4 [-1.3, +0.5] | -1.3 [-3.7, +1.3] |
+| price + self-tags + FinBERT zero-shot | +0.6 [-0.9, +2.1] | +0.5 [-1.2, +2.4] |
+| price + generic (Baseline 3) | -0.1 [-0.7, +0.4] | -1.3 [-3.7, +1.0] |
+| price + self-tags + generic | +0.1 [-1.4, +1.7] | +0.5 [-1.2, +2.5] |
 | price + VADER | -0.7 [-1.7, +0.3] | -1.6 [-3.9, +0.9] |
+| price + self-tags + VADER | -0.3 [-1.7, +1.2] | -0.8 [-2.9, +1.4] |
 
-- No feature set improves on price-only prediction. Every CI includes zero, and test AUCs stay
-  between .48 and .51. The one positive MLP row (+1.6) has a CI that includes zero, and it is
-  one of 20 comparisons (10 feature sets x 2 targets), so we read it as noise.
-- For abnormal returns (vs SPY) the picture is the same.
+- For raw next-day direction, every CI includes zero, and test AUCs stay between .48 and .52.
+- Over all 36 comparisons (18 above plus the same 18 for abnormal returns vs SPY), exactly one
+  CI excludes zero: generic + MLP on abnormal returns, +1.35 points [+0.04, +2.65]. That model's
+  accuracy (.529) is still below the majority class (.542) and its AUC is .509. With 36 tests at
+  the 5% level, about 2 such results are expected by chance, so we treat it as noise.
 - **Combined reading:** a better text model measures crowd mood better (section 4), and that
-  mood follows prices more closely, but it still does not predict the next day's direction.
-  That is the "lag" answer to the project question.
+  mood follows prices more closely, but no sentiment measure predicts the next day's direction
+  beyond price features. That is the "lag" answer to the project question, and it matches
+  Renault (2020) at the daily frequency.
 
 ## Caveats
 
