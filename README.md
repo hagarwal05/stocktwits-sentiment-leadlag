@@ -55,12 +55,12 @@ Figures are in `results/figures/`.
 |---|---|---|
 | data download and processing | `download_*.py`, `build_dataset.py` | done |
 | FinBERT fine-tuning (100k 2018 self-tags) | `finetune_finbert.py` | done (0.791 dev accuracy) |
-| scoring posts | `score_posts.py` | done: fine-tuned FinBERT, zero-shot FinBERT, VADER; generic RoBERTa running |
+| scoring posts (3.35M messages x 4 models) | `score_posts.py` | done: fine-tuned FinBERT, zero-shot FinBERT, generic RoBERTa, VADER |
 | extractor evaluation and error analysis | `eval_extractors.py`, `error_analysis.py` | done; manual annotation of `results/error_sample_finbert_ft.csv` to do |
-| lead/lag tests | `run_leadlag.py` | done for self-tags, FinBERT fine-tuned, VADER |
-| next-day prediction vs baselines | `run_prediction.py` | done for self-tags, FinBERT fine-tuned, VADER |
+| lead/lag tests | `run_leadlag.py` | done for self-tags, attention and all four models |
+| next-day prediction vs baselines | `run_prediction.py` | done for self-tags and all four models |
 | earnings event study | `run_event_study.py` | done |
-| figures | `make_figures.py` | done (re-run after new scores) |
+| figures | `make_figures.py` | done |
 
 To reproduce the analysis after `fetch_data.py` (scores are not in the data release, so the
 scoring step runs first; about 2 h per BERT model on an Apple M-series GPU):
