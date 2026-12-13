@@ -48,12 +48,36 @@ results/                  small result tables committed for the report
 
 ## Pipeline status
 
-| stage | status |
-|---|---|
-| data download and processing | done |
-| price-only baselines, lead/lag tests | code in `src/sentlead/` (unit-tested), experiments to run |
-| FinBERT fine-tuning, scoring | scripts ready (`finetune_finbert.py`, `score_posts.py`) |
-| earnings event study | event table built, analysis to do |
+Results to date, with tables and interpretation, are in [`docs/results.md`](docs/results.md).
+Figures are in `results/figures/`.
+
+| stage | script | status |
+|---|---|---|
+| data download and processing | `download_*.py`, `build_dataset.py` | done |
+| FinBERT fine-tuning (100k 2018 self-tags) | `finetune_finbert.py` | done (0.791 dev accuracy) |
+| scoring posts | `score_posts.py` | done: fine-tuned FinBERT, zero-shot FinBERT, VADER; generic RoBERTa running |
+| extractor evaluation and error analysis | `eval_extractors.py`, `error_analysis.py` | done; manual annotation of `results/error_sample_finbert_ft.csv` to do |
+| lead/lag tests | `run_leadlag.py` | done for self-tags, FinBERT fine-tuned, VADER |
+| next-day prediction vs baselines | `run_prediction.py` | done for self-tags, FinBERT fine-tuned, VADER |
+| earnings event study | `run_event_study.py` | done |
+| figures | `make_figures.py` | done (re-run after new scores) |
+
+To reproduce the analysis after `fetch_data.py` (scores are not in the data release, so the
+scoring step runs first; about 2 h per BERT model on an Apple M-series GPU):
+
+```bash
+python scripts/download_benchmarks.py
+python scripts/finetune_finbert.py
+python scripts/score_posts.py --model models/finbert-stocktwits --name finbert_ft
+python scripts/score_posts.py --model ProsusAI/finbert --name finbert_zeroshot
+python scripts/score_posts.py --model cardiffnlp/twitter-roberta-base-sentiment-latest --name generic
+python scripts/score_posts.py --model vader
+python scripts/eval_extractors.py && python scripts/error_analysis.py
+python scripts/run_leadlag.py    --models finbert_ft finbert_zeroshot generic vader
+python scripts/run_prediction.py --models finbert_ft finbert_zeroshot generic vader
+python scripts/run_event_study.py
+python scripts/make_figures.py
+```
 
 ## Setup
 
@@ -63,7 +87,7 @@ Python 3.10+ (tested on 3.12). From the repo root:
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt                       # exact tested versions
 pip install -e .                                      # makes `import sentlead` work
-pytest -q                                             # 10 tests, ~30 s
+pytest -q                                             # 12 tests, ~30 s
 ```
 
 On Google Colab, skip `requirements.txt` (keep Colab's own torch build) and run
