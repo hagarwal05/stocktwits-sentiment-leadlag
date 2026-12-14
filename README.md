@@ -26,24 +26,39 @@ src/sentlead/             library code (imported by the scripts)
   text.py                 post normalization (mask cashtags/URLs/mentions)
   sentiment.py            score posts with Hugging Face models or VADER -> score in [-1, 1]
   finetune.py             fine-tune FinBERT on Bullish/Bearish self-tags
+  evalsets.py             bullish/bearish evaluation sets and metrics for the extractors
   features.py             aggregate posts into ticker x day features
+  panel.py                load the ticker x day panel, lagged price features, model-score joins
   models.py               majority / logistic regression / MLP direction classifiers
+  experiment.py           shared protocol: tune on validation, refit, evaluate once on test
   leadlag.py              cross-correlation and panel Granger lead/lag tests
   evaluate.py             accuracy / F1 / MCC / AUC and day-block bootstrap tests
 scripts/
   fetch_data.py           download the prepared data release (fast path)
   download_*.py           rebuild the raw data from the original sources
   build_dataset.py        raw downloads -> data/processed/ + results/data_summary.csv
+  dataset_stats.py        post lengths, vocabulary, tag rates, example posts with model scores
   finetune_finbert.py     fine-tune the extractor (GPU recommended)
+  finetune_seeds.py       rerun fine-tuning with more seeds (stability check)
   score_posts.py          score posts with any sentiment model
+  eval_extractors.py      post-level accuracy of every model on every eval set
+  error_analysis.py       accuracy by post type + a sample of errors for manual annotation
+  run_leadlag.py          lead/lag tests (main research question)
+  run_prediction.py       next-day direction vs baselines
+  run_event_study.py      hourly sentiment and volume around earnings releases
+  run_robustness.py       15:45 cutoff, low-coverage window removed, meme vs non-meme
+  make_figures.py         report figures -> results/figures/
+  make_annotation_batches.py  split the error sample into per-annotator files
+  annotation_agreement.py     Cohen's kappa and category counts once annotation is done
   package_data.py         maintainers: package data/processed for a GitHub release
 notebooks/
   01_explore_data.ipynb             coverage tables, example posts, a first lead/lag look
   02_colab_finetune_and_score.ipynb fine-tuning and scoring on a Colab GPU
+annotation/GUIDELINES.md  error categories and the annotation procedure
 tests/                    unit tests (pytest)
-docs/                     proposal feedback notes and the verified bibliography (references.bib)
+docs/                     results write-up, proposal feedback notes, bibliography (references.bib)
 data/, models/            generated, git-ignored
-results/                  small result tables committed for the report
+results/                  small result tables and figures committed for the report
 ```
 
 ## Pipeline status
@@ -54,12 +69,16 @@ Figures are in `results/figures/`.
 | stage | script | status |
 |---|---|---|
 | data download and processing | `download_*.py`, `build_dataset.py` | done |
+| dataset statistics and examples | `dataset_stats.py` | done |
 | FinBERT fine-tuning (100k 2018 self-tags) | `finetune_finbert.py` | done (0.791 dev accuracy) |
+| seed stability (3 seeds) | `finetune_seeds.py` | done (0.792 ± 0.001 dev accuracy) |
 | scoring posts (3.35M messages x 4 models) | `score_posts.py` | done: fine-tuned FinBERT, zero-shot FinBERT, generic RoBERTa, VADER |
-| extractor evaluation and error analysis | `eval_extractors.py`, `error_analysis.py` | done; manual annotation of `results/error_sample_finbert_ft.csv` to do |
+| extractor evaluation and error analysis | `eval_extractors.py`, `error_analysis.py` | done |
+| manual error annotation | `make_annotation_batches.py`, `annotation_agreement.py` | **to do** (group): see `annotation/GUIDELINES.md` |
 | lead/lag tests | `run_leadlag.py` | done for self-tags, attention and all four models |
 | next-day prediction vs baselines | `run_prediction.py` | done for self-tags and all four models |
 | earnings event study | `run_event_study.py` | done |
+| robustness checks | `run_robustness.py` | done |
 | figures | `make_figures.py` | done |
 
 To reproduce the analysis after `fetch_data.py` (scores are not in the data release, so the
@@ -76,7 +95,18 @@ python scripts/eval_extractors.py && python scripts/error_analysis.py
 python scripts/run_leadlag.py    --models finbert_ft finbert_zeroshot generic vader
 python scripts/run_prediction.py --models finbert_ft finbert_zeroshot generic vader
 python scripts/run_event_study.py
+python scripts/run_robustness.py
+python scripts/dataset_stats.py
+python scripts/finetune_seeds.py --seeds 1 2     # optional, ~40 min per seed on a GPU
 python scripts/make_figures.py
+```
+
+Manual error annotation (two or more annotators):
+
+```bash
+python scripts/make_annotation_batches.py --annotators AB CD   # writes annotation/batch_<name>.csv
+# each annotator fills in category / tag_matches_text / notes, following annotation/GUIDELINES.md
+python scripts/annotation_agreement.py                         # kappa + category counts -> results/
 ```
 
 ## Setup
