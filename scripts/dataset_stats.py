@@ -18,7 +18,6 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-import numpy as np
 import pandas as pd
 
 from sentlead.config import load_config
@@ -71,7 +70,7 @@ def main():
     pd.set_option("display.width", 250)
     print(stats.round(3).to_string(index=False))
 
-    # Input/output examples: posts with a tag, each model's score, stratified by agreement.
+    # Input/output examples: 8 Bullish- and 8 Bearish-tagged posts (5-30 words) with every model's score.
     ex = msgs[msgs.self_label.notna()][["message_id", "symbol", "created_at", "trading_day", "in_session",
                                         "self_label", "body", "text"]]
     for n in ["finbert_ft", "finbert_zeroshot", "generic", "vader"]:
