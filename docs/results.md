@@ -129,8 +129,8 @@ initialization and shuffling. Accuracy, mean ± std over the 3 seeds:
 - It is wider on the two small human-labeled sets (SemEval 659 posts, FiQA 644). Seed 0, the
   model used throughout, happens to be the best of the three there, so its .857 / .910 slightly
   overstate the typical result. The 3-seed means are the fairer numbers to report.
-- The worst seed is still 5-7 points above the generic model on every set, so the
-  fine-tuning gain is not a lucky seed.
+- The worst seed still beats the generic model on every set: by 5-7 points on SemEval and FiQA
+  and by 11-15 points on the StockTwits sets. The fine-tuning gain is not a lucky seed.
 - Only seed 0's scores feed the lead/lag and prediction experiments.
 
 **Error analysis** (`scripts/error_analysis.py`, `results/error_slices.csv`): accuracy on
