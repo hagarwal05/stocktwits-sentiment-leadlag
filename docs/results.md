@@ -113,6 +113,26 @@ P(pos) - P(neg) is above 0. AUC is in `results/extractor_eval.csv`.
   FinBERT models, since they were trained on it) the generic model scores .922.
 - VADER is near chance on every StockTwits set, and scores about a third of posts exactly 0.
 
+**Seed stability** (`scripts/finetune_seeds.py`, `results/finetune_seeds.csv`): the same recipe
+rerun with seeds 0, 1, 2. The seed changes both the 100k training sample and the
+initialization and shuffling. Accuracy, mean ± std over the 3 seeds:
+
+| eval set | mean ± std | seeds 0 / 1 / 2 | generic model (best baseline) |
+|---|---|---|---|
+| 2018 dev tags | .792 ± .001 | .791 / .791 / .793 | .645 |
+| 2019-22 study tags | .811 ± .003 | .810 / .809 / .815 | .703 |
+| SemEval-17 test | .842 ± .015 | .857 / .829 / .839 | .775 |
+| FiQA posts | .899 ± .010 | .910 / .891 / .894 | .820 |
+| StockEmotions 2020 | .777 ± .001 | .777 / .778 / .777 | .633 |
+
+- On the large StockTwits sets the spread is at most 0.3 points.
+- It is wider on the two small human-labeled sets (SemEval 659 posts, FiQA 644). Seed 0, the
+  model used throughout, happens to be the best of the three there, so its .857 / .910 slightly
+  overstate the typical result. The 3-seed means are the fairer numbers to report.
+- The worst seed is still 5-7 points above the generic model on every set, so the
+  fine-tuning gain is not a lucky seed.
+- Only seed 0's scores feed the lead/lag and prediction experiments.
+
 **Error analysis** (`scripts/error_analysis.py`, `results/error_slices.csv`): accuracy on
 the 20k study-period tagged posts, by post type:
 
