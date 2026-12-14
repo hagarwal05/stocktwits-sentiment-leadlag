@@ -18,13 +18,11 @@ usage: python scripts/eval_extractors.py
 """
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
-from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 
 from sentlead.config import load_config
+from sentlead.evalsets import binary_metrics, eval_sets
 from sentlead.sentiment import get_scorer
-from sentlead.text import clean_post
 
 MODELS = {
     "vader": "vader",
@@ -33,25 +31,6 @@ MODELS = {
     "finbert_ft": "models/finbert-stocktwits",
 }
 PHRASEBANK_TRAINED = {"finbert_zeroshot", "finbert_ft"}
-
-
-def eval_sets(cfg) -> dict[str, pd.DataFrame]:
-    proc, bench = cfg["paths"]["processed"], cfg["paths"]["benchmarks"]
-    sets = {"st_dev_2018": pd.read_parquet(proc / "extractor_dev.parquet")[["text", "label"]]}
-    posts = pd.read_parquet(proc / "posts.parquet", columns=["message_id", "symbol", "trading_day", "split",
-                                                            "self_label", "text", "body"])
-    tagged = posts[posts.self_label.notna()].drop_duplicates("message_id")
-    sets["st_study_tags"] = (tagged.sample(20_000, random_state=0)
-                             .assign(label=lambda d: (d.self_label == 1).astype(int)))
-    for name, f in [("semeval17_test", "semeval17_test"), ("fiqa_posts", "fiqa_posts"),
-                    ("stockemotions", "stockemotions")]:
-        d = pd.read_parquet(bench / f"{f}.parquet")
-        if name == "stockemotions":
-            d = d[d.split == "test"]
-        sets[name] = d[d.label >= 0].assign(text=lambda x: x.text.map(clean_post))[["text", "label"]]
-    pb = pd.read_parquet(bench / "phrasebank.parquet")
-    sets["phrasebank_all"] = pb[(pb.agreement == "AllAgree") & (pb.label >= 0)][["text", "label"]]
-    return sets
 
 
 def main():
@@ -64,10 +43,7 @@ def main():
             if sname == "phrasebank_all" and mname in PHRASEBANK_TRAINED:
                 continue
             s = scorer.score(d.text.tolist(), progress=False)
-            y, yhat = d.label.to_numpy(), (s > 0).astype(int)
-            rows.append({"model": mname, "eval_set": sname, "n": len(d), "bull_share": y.mean(),
-                         "accuracy": accuracy_score(y, yhat), "macro_f1": f1_score(y, yhat, average="macro"),
-                         "auc": roc_auc_score(y, s), "pred_bull_share": yhat.mean()})
+            rows.append({"model": mname, "eval_set": sname, **binary_metrics(d.label.to_numpy(), s)})
             print(f"{mname:18s} {sname:16s} acc {rows[-1]['accuracy']:.3f} F1 {rows[-1]['macro_f1']:.3f} "
                   f"AUC {rows[-1]['auc']:.3f}", flush=True)
             if sname == "st_study_tags":
