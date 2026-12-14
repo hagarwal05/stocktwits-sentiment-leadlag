@@ -23,22 +23,14 @@ usage: python scripts/run_prediction.py [--models finbert_ft generic finbert_zer
 from __future__ import annotations
 
 import argparse
-import itertools
 
-import numpy as np
 import pandas as pd
 
 from sentlead.config import load_config
 from sentlead.evaluate import direction_metrics, paired_bootstrap
-from sentlead.models import MLP, Logistic, MajorityClass
+from sentlead.experiment import GRIDS, tune_and_test
+from sentlead.models import MajorityClass
 from sentlead.panel import PRICE_FEATURES, TAG_FEATURES, add_model_features, load_panel, model_feature_cols
-
-GRIDS = {
-    "logistic": [{"C": c} for c in (0.001, 0.01, 0.1, 1.0)],
-    "mlp": [{"hidden": h, "dropout": d, "weight_decay": w, "epochs": 30}
-            for h, d, w in itertools.product((16, 64), (0.2, 0.5), (1e-3, 1e-2))],
-}
-CLASSES = {"logistic": Logistic, "mlp": MLP}
 
 
 def feature_sets(models: list[str]) -> dict[str, list[str]]:
@@ -47,12 +39,6 @@ def feature_sets(models: list[str]) -> dict[str, list[str]]:
         sets[m] = PRICE_FEATURES + model_feature_cols([m])
         sets[f"tags+{m}"] = PRICE_FEATURES + TAG_FEATURES + model_feature_cols([m])
     return sets
-
-
-def fit_eval(clf, params, X_fit, y_fit, X_eval, y_eval):
-    m = CLASSES[clf](**params).fit(X_fit, y_fit)
-    p = m.predict_proba(X_eval)
-    return p, direction_metrics(y_eval, p)
 
 
 def main():
@@ -71,8 +57,7 @@ def main():
     for tname, (ycol, data) in targets.items():
         data = data[data.split.isin(["train", "val", "test"])].dropna(subset=[ycol, "ret_l2"])
         tr, va, te = (data[data.split == s] for s in ("train", "val", "test"))
-        trva = pd.concat([tr, va])
-        y = {k: d[ycol].astype(int).to_numpy() for k, d in [("tr", tr), ("va", va), ("te", te), ("trva", trva)]}
+        y = {"te": te[ycol].astype(int).to_numpy(), "trva": pd.concat([tr, va])[ycol].astype(int).to_numpy()}
 
         maj = MajorityClass().fit(None, y["trva"])
         p_maj = maj.predict_proba(te)
@@ -81,18 +66,10 @@ def main():
         preds = {("majority", "majority"): p_maj}
 
         for fname, cols in feature_sets(args.models).items():
-            X = {k: d[cols].to_numpy(dtype=float) for k, d in [("tr", tr), ("va", va), ("te", te), ("trva", trva)]}
-            for clf, grid in GRIDS.items():
-                best = None
-                for params in grid:
-                    params = {**params, "seed": args.seed} if clf == "mlp" else params
-                    _, mv = fit_eval(clf, params, X["tr"], y["tr"], X["va"], y["va"])
-                    if best is None or mv["auc"] > best[1]["auc"]:
-                        best = (params, mv)
-                params, mv = best
+            for clf in GRIDS:
+                params, mv, mt, p_te = tune_and_test(tr, va, te, cols, ycol, clf, seed=args.seed)
                 metrics.append({"target": tname, "features": fname, "classifier": clf, "params": str(params),
                                 "split": "val", **mv})
-                p_te, mt = fit_eval(clf, params, X["trva"], y["trva"], X["te"], y["te"])
                 metrics.append({"target": tname, "features": fname, "classifier": clf, "params": str(params),
                                 "split": "test", **mt})
                 preds[(fname, clf)] = p_te
