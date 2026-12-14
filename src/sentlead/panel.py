@@ -28,11 +28,22 @@ def load_panel(cfg) -> pd.DataFrame:
     return p.reset_index(drop=True)
 
 
-def add_model_features(panel: pd.DataFrame, cfg, names: list[str]) -> pd.DataFrame:
-    """Join daily mean/max/std/slope of each model's post scores (posts.parquet sample)."""
+def add_model_features(panel: pd.DataFrame, cfg, names: list[str], cutoff_minutes: int = 0) -> pd.DataFrame:
+    """Join daily mean/max/std/slope of each model's post scores (posts.parquet sample).
+
+    cutoff_minutes > 0 re-assigns posts to trading days with the cutoff moved that many minutes
+    before the close (robustness check); 0 uses the trading days stored in posts.parquet.
+    """
     proc = cfg["paths"]["processed"]
     posts = pd.read_parquet(proc / "posts.parquet", columns=["message_id", "symbol", "trading_day", "created_at",
                                                               "self_label"])
+    if cutoff_minutes:
+        from sentlead.calendar import assign_trading_day, trading_schedule
+
+        sched = trading_schedule(cfg["stocktwits"]["start"], (pd.Timestamp(cfg["stocktwits"]["end"])
+                                                             + pd.Timedelta(days=10)).strftime("%Y-%m-%d"))
+        posts["trading_day"] = assign_trading_day(posts["created_at"], sched,
+                                                  cutoff_minutes=cutoff_minutes)["trading_day"].to_numpy()
     for n in names:
         s = pd.read_parquet(proc / f"scores_{n}.parquet").rename(columns={"score": f"score_{n}"})
         posts = posts.merge(s, on="message_id", how="left")
