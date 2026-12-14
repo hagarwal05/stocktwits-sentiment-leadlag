@@ -33,8 +33,8 @@ bull/bear ratio, disagreement) use **all** posts, not the sample. This matches t
 suggested, 15-25 tickers over about 3 years (22 x 1,008 ≈ 22k ticker-days).
 
 **Known data caveat:** posts deleted before the scrape are missing. That is about 4% normally,
-rising to 12-25% from July 2020 to May 2021 (archive paper, and our own id-gap check). We flag
-that window in the results.
+rising to 12-25% from July 2020 to May 2021 (archive paper, and our own id-gap check). Rerunning
+the analysis without that window changes the results by about .02 or less (`results/robustness.csv`).
 
 **Other sources (X, Reddit, news) and combining sources.** We do **not** pool sources. StockTwits
 is the only text source in the main analysis, because the archive covers our whole period and
@@ -59,8 +59,9 @@ al., 2024, on platform differences).
 - **Prediction:** at the close of day *t*, using only posts with `trading_day ≤ t`, predict
   the sign of `r[t+1]` (the next close-to-close return). The lead/lag tests shift the text window
   by k = -5..+5 trading days.
-- Robustness check: `cutoff_minutes` moves the cutoff earlier (e.g. 15:45 ET), to rule out
-  posts in the last minutes before the close.
+- Robustness check (`scripts/run_robustness.py`): moving the cutoff to 15:45 ET, which drops
+  posts from the last 15 minutes of the session, leaves the results essentially unchanged
+  (`results/robustness.csv`).
 
 **Chronological split** (`configs/default.yaml`), with no shuffling across time:
 
@@ -81,9 +82,10 @@ US-listed tickers, 2018 to Jan 2023) from SEC EDGAR 8-K item 2.02 filings. Each 
 Each event gets a reaction day (an after-close release moves the next session) and a good/bad
 label from the reaction-day return minus SPY (|AR| ≥ 3%). Because post timestamps are to the
 second, the text side can be studied at hourly resolution around each release. The price side
-is daily, because Yahoo only serves 30-min bars for the last 60 days. A free 1-minute bar mirror on the Hugging Face Hub
-(`ggaddam/OHLCV-1m`, sourced from Finnhub, no stated license) covers 2019-2021 and could support
-an intraday price extension. We left it optional because of the license question.
+is daily, because Yahoo only serves 30-min bars for the last 60 days. A free 1-minute bar mirror
+on the Hugging Face Hub (`ggaddam/OHLCV-1m`, sourced from Finnhub, no stated license) covers
+2019-2021 and could support an intraday price extension. We didn't use it because of the
+license question.
 
 ## TA comment 3: what we replicate vs. extend (Renault 2017, Tetlock 2007)
 
