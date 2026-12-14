@@ -1,0 +1,11 @@
+corpus,posts,words_mean,words_median,words_p95,vocab_size,vocab_size_freq_ge5,share_emoji,share_link,users,share_tagged,bull_share_of_tagged,share_after_hours,share_multi_ticker,share_reply
+StockTwits study sample 2019-2022 (scored),3348782,20.7824,15.0,57.0,295862.0,76200.0,0.1239,0.1594,249682.0,0.4611,0.7643,0.4676,0.2975,0.0299
+  study train,1624740,,,,,,,,127269.0,0.4442,0.7428,,,
+  study val,883189,,,,,,,,102474.0,0.4954,0.8303,,,
+  study test,840853,,,,,,,,83223.0,0.4577,0.7296,,,
+StockTwits 2018 extractor_train (balanced self-tags),214532,13.8692,13.0,26.0,53576.0,15148.0,0.0739,0.0495,,1.0,0.5,,,
+StockTwits 2018 extractor_dev (balanced self-tags),37128,13.775,12.0,26.0,21100.0,5694.0,0.0776,0.0392,,1.0,0.5,,,
+benchmark: semeval17_test,672,15.244,15.0,25.0,3746.0,386.0,0.0015,0.0,,,0.6692,,,
+benchmark: fiqa_posts,675,13.4059,13.0,24.0,3020.0,352.0,0.0,0.0,,,0.6615,,,
+benchmark: stockemotions,10000,15.2609,13.0,33.0,10450.0,2718.0,0.996,0.0,,,0.5474,,,
+benchmark: phrasebank,2264,22.4417,21.0,42.0,6091.0,1268.0,0.0,0.0,,,0.6529,,,
