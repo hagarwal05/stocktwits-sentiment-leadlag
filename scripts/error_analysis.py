@@ -6,8 +6,8 @@ posts with each model's score).
 1. Automatic slices: accuracy of each model by post property (length, has emoji, options words,
    sarcasm/irony markers, question, ticker-only, split year), to find where models fail.
 2. A stratified sample of 200 posts that the fine-tuned FinBERT gets wrong, written to
-   results/error_sample_finbert_ft.csv with empty annotation columns for manual labeling
-   (category, notes). Suggested categories are in ERROR_CATEGORIES.
+   results/error_sample_finbert_ft.csv for manual labeling (see annotation/GUIDELINES.md and
+   scripts/make_annotation_batches.py).
 
 Outputs: results/error_slices.csv, results/error_sample_finbert_ft.csv
 
@@ -15,18 +15,10 @@ usage: python scripts/error_analysis.py
 """
 from __future__ import annotations
 
-import re
-
-import numpy as np
 import pandas as pd
 
 from sentlead.config import load_config
 
-ERROR_CATEGORIES = [
-    "label_noise (tag contradicts the text)", "sarcasm_irony", "options_or_short_position (puts, shorts)",
-    "neutral_or_no_opinion", "needs_price_context (e.g. 'see you at 300')", "slang_or_emoji",
-    "question", "multi_ticker_mixed", "news_or_bot", "other",
-]
 SLICES = {
     "short (<8 words)": lambda t: t.str.split().str.len() < 8,
     "long (>=30 words)": lambda t: t.str.split().str.len() >= 30,
@@ -72,8 +64,7 @@ def main():
         sample["category"] = ""
         sample["notes"] = ""
         sample.to_csv(res / "error_sample_finbert_ft.csv", index=False)
-        print(f"wrote {len(sample)} misclassified posts for annotation; categories:", *ERROR_CATEGORIES,
-              sep="\n  ")
+        print(f"wrote {len(sample)} misclassified posts for annotation")
 
 
 if __name__ == "__main__":
