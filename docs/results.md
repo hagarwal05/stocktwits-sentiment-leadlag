@@ -2,6 +2,25 @@
 
 Every number here comes from a file in `results/`, produced by the script named in each section.
 
+## 0. Dataset statistics (`scripts/dataset_stats.py`)
+
+`results/dataset_stats.csv`; example posts with every model's score in
+`results/dataset_examples.csv` (quote these in a figure, not in running text).
+
+| corpus | posts | words/post (mean / median / p95) | vocabulary (all / freq ≥ 5) | self-tagged | bullish share of tags |
+|---|---|---|---|---|---|
+| StockTwits study sample 2019-2022 (scored) | 3,348,782 messages, 249,682 users | 20.8 / 15 / 57 | 295,862 / 76,200 | 46.1% | 76.4% |
+| 2018 extractor train (balanced) | 214,532 | 13.9 / 13 / 26 | 53,576 / 15,148 | 100% | 50% |
+| 2018 extractor dev (balanced) | 37,128 | 13.8 / 12 / 26 | 21,100 / 5,694 | 100% | 50% |
+| SemEval-17 test | 672 | 15.2 / 15 / 25 | 3,746 / 386 | human scores | 66.9% |
+| FiQA posts | 675 | 13.4 / 13 / 24 | 3,020 / 352 | human scores | 66.1% |
+| StockEmotions | 10,000 | 15.3 / 13 / 33 | 10,450 / 2,718 | 100% | 54.7% |
+| PhraseBank AllAgree | 2,264 | 22.4 / 21 / 42 | 6,091 / 1,268 | human labels | 65.3% |
+
+In the scored study sample, 46.8% of posts are made outside market hours, 29.7% tag more than
+one ticker, 12.4% contain an emoji and 15.9% a link. By split, the bullish share of tags is
+74.3% (train), 83.0% (val, 2021) and 73.0% (test, 2022).
+
 ## 1. Lead/lag with users' own tags (`scripts/run_leadlag.py`)
 
 Measure: daily bullish share of self-tagged posts, `bull_ratio`, standardized within each
@@ -178,6 +197,37 @@ accuracy vs the price-only model of the same classifier, with 95% day-block boot
   mood follows prices more closely, but no sentiment measure predicts the next day's direction
   beyond price features. That is the "lag" answer to the project question, and it matches
   Renault (2020) at the daily frequency.
+
+## 6. Robustness checks (`scripts/run_robustness.py`, `results/robustness.csv`)
+
+Lead/lag on 2019-2021; prediction on the 2022 test year (logistic regression, same protocol).
+
+| variant | measure | corr k=-1 | corr k=0 | corr k=+1 | sentiment → returns p | returns → sentiment p |
+|---|---|---|---|---|---|---|
+| baseline | self-tags | .121 | .266 | -.026 | .006 | .002 |
+| baseline | FinBERT ft | .181 | .293 | -.010 | .016 | <.001 |
+| cutoff 15:45 ET | self-tags | .131 | .256 | -.024 | .007 | .002 |
+| cutoff 15:45 ET | FinBERT ft | .192 | .281 | -.010 | .019 | <.001 |
+| low-coverage window removed | self-tags | .135 | .280 | -.027 | .002 | <.001 |
+| low-coverage window removed | FinBERT ft | .186 | .301 | -.011 | .024 | <.001 |
+| non-meme (20 tickers) | self-tags | .123 | .280 | -.033 | .018 | <.001 |
+| non-meme (20 tickers) | FinBERT ft | .186 | .308 | -.013 | .098 | <.001 |
+| meme (GME, AMC) | self-tags | .096 | .128 | **+.049** (p = .009) | .039 | .19 |
+| meme (GME, AMC) | FinBERT ft | .129 | .143 | +.028 (p = .17) | .069 | .024 |
+
+- Moving the cutoff to 15:45 ET changes nothing material, so the same-day correlation isn't
+  produced by posts written in the last minutes before the close.
+- Dropping July 2020 to May 2021 (the archive's low-coverage window) leaves every number
+  within about .02 of the baseline.
+- **Meme stocks are the one exception.** For GME and AMC, self-tag sentiment has a small
+  *positive* correlation with the next day's return in 2019-2021 (+.049, p = .009). It stays
+  when January-February 2021 is excluded (+.058, p = .013), but it is gone in the 2022 test year
+  (-.016, p = .73). It is also the only group where returns → sentiment is not significant
+  (p = .19). With 2 tickers and about 1,500 ticker-days, this is suggestive at most.
+- Prediction (2022): no variant gives a CI that excludes zero.
+  - Non-meme: self-tags -0.1 points [-1.4, +1.3], FinBERT -0.1 [-1.3, +1.0].
+  - Low-coverage window removed: self-tags +0.4 [-1.0, +1.8].
+  - Meme: FinBERT +1.4 [-0.8, +3.8], on only 502 test ticker-days.
 
 ## Caveats
 
