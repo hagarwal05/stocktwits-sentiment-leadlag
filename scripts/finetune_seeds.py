@@ -1,4 +1,4 @@
-"""Seed stability of the fine-tuned extractor (robustness check for section 6 of the report).
+"""Seed stability of the fine-tuned extractor.
 
 Repeats the exact recipe of finetune_finbert.py (100k balanced 2018 posts, 2 epochs, lr 2e-5,
 batch 32) with different seeds. The seed changes both the training sample and the model

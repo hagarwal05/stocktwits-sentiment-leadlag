@@ -1,4 +1,4 @@
-"""Earnings event study (proposal sanity check + TA comment 2 on intraday events).
+"""Earnings event study: hourly sentiment and post volume around earnings releases.
 
 Uses ALL posts (post metadata, not only the scored sample), at hourly resolution, around the
 SEC acceptance time of each quarterly earnings release in the study period.

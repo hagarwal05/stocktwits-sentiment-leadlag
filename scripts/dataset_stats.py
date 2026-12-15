@@ -1,12 +1,11 @@
-"""Dataset statistics and examples for the report's dataset section.
+"""Dataset statistics and example posts.
 
 Outputs:
     results/dataset_stats.csv       one row per corpus: posts, users, words/post (mean, median, p95),
                                     vocabulary size, share self-tagged, bullish share of tags,
                                     share after hours, share multi-ticker, share with emoji / link
     results/dataset_examples.csv    a seeded sample of study-period posts with their self-tag and
-                                    every model's score (input/output pairs). Post text is user
-                                    content; quote it in a figure, not in running text.
+                                    every model's score (input/output pairs)
 
 Corpora: the scored study sample (posts.parquet), the 2018 extractor train / dev sets, and the
 labeled benchmark sets.

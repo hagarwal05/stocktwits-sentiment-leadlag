@@ -1,4 +1,4 @@
-"""Figures for the report (static PNG + PDF in results/figures/).
+"""Result figures (static PNG + PDF in results/figures/).
 
     fig1_coverage        posts per trading day across the 22 tickers, with the low-retention window
     fig2_xcorr           corr(sentiment[t], return[t+k]) by lag k for each sentiment measure

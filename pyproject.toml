@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sentlead"
 version = "0.1.0"
-description = "Does StockTwits sentiment lead or lag daily stock returns? (UMD CMSC723 course project)"
+description = "Does StockTwits sentiment lead or lag daily stock returns?"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

@@ -5,7 +5,7 @@ Input: one row per (post, ticker) with columns
     and one `score_<model>` column per sentiment model, each in [-1, 1]
     (P(positive) - P(negative) for classifiers, compound score for VADER).
 
-Output: one row per (symbol, trading_day) with the proposal's features:
+Output: one row per (symbol, trading_day) with these features:
     volume      n_posts, log_posts, abn_posts (log volume vs. trailing 20-day mean)
     self-labels n_bull, n_bear, bull_ratio, bullishness (Antweiler & Frank 2004),
                 tag_disagreement (std of +/-1 tags, Cookson & Niessner 2020)

@@ -12,7 +12,7 @@ Outputs:
         the text sample): n_posts, n_bull, n_bear, n_after_hours, bull_ratio, bullishness,
         tag_disagreement, plus returns: ret (same window), ret_next (target), log_volume
     data/processed/extractor_{train,dev}.parquet   2018 self-tagged posts (balanced) for FinBERT
-    results/data_summary.csv        coverage table for the report (TA comment 1)
+    results/data_summary.csv        coverage table: posts per ticker and year, tag rates
 
 usage: python scripts/build_dataset.py
 """
@@ -112,7 +112,7 @@ def main():
         d[["message_id", "created_at", "symbol", "text", "label"]].to_parquet(out / f"{name}.parquet", index=False)
         print(f"{name}: {len(d):,} posts (balanced, {n:,} per class)")
 
-    # Coverage table (answers TA comment 1: accessible date range and amount of data).
+    # Coverage table: posts per ticker and year, tag rates, after-hours share.
     s = panel[panel.split.isin(["train", "val", "test"])].assign(year=lambda d: d.trading_day.dt.year)
     g = s.groupby(["symbol", "year"])
     summ = g.agg(posts=("n_posts", "sum"), bull=("n_bull", "sum"), bear=("n_bear", "sum"),

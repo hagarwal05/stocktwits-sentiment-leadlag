@@ -1,4 +1,4 @@
-"""Build the earnings-announcement event table used for the event study (TA comment 2).
+"""Build the earnings-announcement event table used for the event study.
 
 Source: SEC EDGAR submissions API (free, no key, deterministic). Earnings releases are filed
 as 8-K item 2.02 ("Results of Operations"), and `acceptanceDateTime` gives the release time to

@@ -1,6 +1,6 @@
 """Map post timestamps to NYSE trading days.
 
-Alignment rule (answers TA comment 2):
+Alignment rule:
     A post created at time tau belongs to trading day t when
         close[t-1] < tau <= close[t]          (closes in UTC, early closes included)
     so posts made after the close, overnight, on weekends or on holidays roll forward

@@ -1,4 +1,4 @@
-"""Robustness checks promised in docs/proposal_feedback.md.
+"""Robustness checks for the lead/lag and prediction results.
 
 1. Earlier text cutoff. All posts are re-assigned to trading days with the cutoff moved 15 minutes
    before the close (15:45 ET; 12:45 on half days), so day t's sentiment excludes posts

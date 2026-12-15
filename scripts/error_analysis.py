@@ -1,4 +1,4 @@
-"""Error analysis for the post-level extractors (report section 7).
+"""Error analysis for the post-level extractors.
 
 Input: data/processed/extractor_errors.parquet from eval_extractors.py (20k self-tagged study
 posts with each model's score).
