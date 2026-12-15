@@ -63,7 +63,7 @@ scripts/
 notebooks/
   01_explore_data.ipynb             coverage tables, example posts, a first lead/lag look
   02_colab_finetune_and_score.ipynb fine-tuning and scoring on a Colab GPU
-annotation/GUIDELINES.md  error categories and the annotation procedure
+annotation/               error categories (GUIDELINES.md) and annotation files
 tests/                    unit tests (pytest)
 docs/                     results write-up, design decisions, bibliography (references.bib)
 data/, models/            generated, git-ignored
@@ -83,7 +83,7 @@ Figures are in `results/figures/`.
 | seed stability (3 seeds) | `finetune_seeds.py` | done (0.792 ± 0.001 dev accuracy) |
 | scoring posts (3.35M messages x 4 models) | `score_posts.py` | done: fine-tuned FinBERT, zero-shot FinBERT, generic RoBERTa, VADER |
 | extractor evaluation and error analysis | `eval_extractors.py`, `error_analysis.py` | done |
-| manual error annotation | `make_annotation_batches.py`, `annotation_agreement.py` | **to do** (group): see `annotation/GUIDELINES.md` |
+| error annotation (200 FinBERT errors) | `annotation_agreement.py` | done as an LLM pass (`annotation/batch_model.csv`); human batches can be added |
 | lead/lag tests | `run_leadlag.py` | done for self-tags, attention and all four models |
 | next-day prediction vs baselines | `run_prediction.py` | done for self-tags and all four models |
 | earnings event study | `run_event_study.py` | done |
@@ -110,12 +110,13 @@ python scripts/finetune_seeds.py --seeds 1 2     # optional, ~40 min per seed on
 python scripts/make_figures.py
 ```
 
-Manual error annotation (two or more annotators):
+Error annotation: `annotation/batch_model.csv` is an LLM pass over all 200 errors. To add human
+annotators and measure agreement:
 
 ```bash
 python scripts/make_annotation_batches.py --annotators AB CD   # writes annotation/batch_<name>.csv
 # each annotator fills in category / tag_matches_text / notes, following annotation/GUIDELINES.md
-python scripts/annotation_agreement.py                         # kappa + category counts -> results/
+python scripts/annotation_agreement.py                         # category counts + kappa -> results/
 ```
 
 ## Setup
