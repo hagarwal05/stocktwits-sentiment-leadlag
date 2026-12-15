@@ -150,7 +150,7 @@ the 20k study-period tagged posts, by post type:
   depends on which side the poster is on. The fine-tuned model gets .862.
 - Questions and irony remain the hardest cases for every model.
 - `results/error_sample_finbert_ft.csv` holds 200 confident fine-tuned FinBERT errors (100 per
-  class) for the error annotation in section 7.
+  class), annotated in section 7.
 
 ## 5. Lead/lag and prediction with model sentiment
 
@@ -245,6 +245,39 @@ Lead/lag on 2019-2021; prediction on the 2022 test year (logistic regression, sa
   - Non-meme: self-tags -0.1 points [-1.4, +1.3], FinBERT -0.1 [-1.3, +1.0].
   - Low-coverage window removed: self-tags +0.4 [-1.0, +1.8].
   - Meme: FinBERT +1.4 [-0.8, +3.8], on only 502 test ticker-days.
+
+## 7. Error annotation (`annotation/`, `results/annotation_categories.csv`)
+
+The 200 confident errors of the fine-tuned FinBERT (100 per user tag) were each assigned one
+category (definitions in `annotation/GUIDELINES.md`). **These labels come from an LLM
+annotator (Claude), not from people** (`annotation/batch_model.csv`). There is one annotator, so
+no agreement can be computed yet. Human batches can be added and compared against it with
+`scripts/annotation_agreement.py`.
+
+| category | tagged Bearish | tagged Bullish | total |
+|---|---|---|---|
+| other | 33 | 31 | 64 (32%) |
+| sarcasm / irony | 23 | 4 | 27 (13.5%) |
+| options or short position | 13 | 10 | 23 (11.5%) |
+| needs price context | 6 | 13 | 19 (9.5%) |
+| slang / emoji | 5 | 13 | 18 (9%) |
+| label noise | 3 | 12 | 15 (7.5%) |
+| news / bot / ad | 9 | 6 | 15 (7.5%) |
+| multi-ticker mixed | 4 | 6 | 10 (5%) |
+| neutral / no opinion | 3 | 2 | 5 (2.5%) |
+| question | 1 | 3 | 4 (2%) |
+
+Does the text, on its own, support the user's tag? yes 41.5%, no 10.5%, unclear 48%.
+
+- Sarcasm explains almost a quarter of the errors on Bearish-tagged posts (23 of 100) but only
+  4 of the Bullish ones. Bears tend to write mock-cheerful posts that the model reads literally.
+- Position talk (puts, shorts, covering) is the second clear failure mode, on both sides.
+- Price-target posts ("see you at $6") and slang carry most of the Bullish-tagged errors. Their
+  direction depends on where the price is now, or on community slang.
+- Only about 1 in 10 errors is clear label noise, where the text contradicts the user's tag.
+  For nearly half of the errors the text alone can't tell which side the poster is on.
+- `other` is the largest group (32%). It is mostly long market or political rants, and
+  long-term-bullish / short-term-bearish posts. A finer category scheme would split it.
 
 ## Caveats
 
