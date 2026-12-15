@@ -49,4 +49,5 @@ sample:
   seed: 0
 
 sec:
-  user_agent: "CMSC723 course project research@umd.edu"   # SEC requires a descriptive User-Agent
+  # SEC requires a User-Agent with a contact address; put your own here before running download_events.py
+  user_agent: "stocktwits-sentiment-leadlag 73979057+hagarwal05@users.noreply.github.com"
