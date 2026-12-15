@@ -1,0 +1,288 @@
+item_id,symbol,trading_day,user_tag,model_said,body,category,tag_matches_text,notes
+0,AMC,2021-04-05,Bearish,Bullish,$AMC welcome aboard blue jay feel free to invite financial analyst and experienced investors here to come talk sense to these people who are blind leading the blind - red tags or no tags - this is the way,sarcasm_irony,yes,"mocks AMC bulls as blind; bearish stance conveyed by contempt, not negative words"
+1,SNAP,2019-06-13,Bullish,Bearish,"$SNAP bears get ready go close this shorts, 14.30 coming",options_or_short_position,yes,"tells bears to close shorts, price target up"
+2,NVDA,2020-09-15,Bullish,Bearish,$NVDA bulls comes prepared now.,slang_or_emoji,yes,rallying cry to bulls
+3,SNAP,2021-03-05,Bearish,Bullish,@The_Grim_Reaper $TSLA $ROKU $SNAP BROTHER GRIM = BIDEN & HARRIS !!!,news_or_bot,unclear,"political chatter, no view on the stock"
+4,GOOGL,2021-12-29,Bullish,Bearish,"$GOOGL $AMZN santa gave these coal.
+Tough trade.",slang_or_emoji,unclear,'santa gave these coal' reads bearish despite bullish tag
+5,AMC,2022-04-20,Bullish,Bearish,$AMC They said we were going out of business. Stream. You want to stream now. AMC is over! Streaming is everything now. Almost 5 times AMC share price lost in 24 hours. 4 years of gains POOF! Sell it all Kenny. All your netflix are belong to us now.,sarcasm_irony,yes,mocking the 'AMC is over' narrative
+6,TSLA,2020-09-03,Bearish,Bullish,$TSLA When Bears are trying to save u money but u just dont give a fuck.,sarcasm_irony,yes,bears trying to save you money
+7,BB,2022-09-26,Bullish,Bearish,$BB Going to 6.00,needs_price_context,unclear,price target only; direction depends on current price
+8,NFLX,2021-11-24,Bearish,Bullish,$NFLX let’s get to 635! 😂,sarcasm_irony,yes,laughing emoji marks the target as a joke
+9,AMC,2022-08-31,Bullish,Bearish,"$AMC 
+
+Im not leaving until I get every last buck out of these mofos who are out to rob retail investors of their wealth",other,yes,defiant holder; angry words but bullish position
+10,SNAP,2021-03-18,Bearish,Bullish,"$SNAP EOW PT
+
+$33.69
+
+🧸🐻💩🐒",slang_or_emoji,yes,bear emoji plus low price target
+11,MSFT,2020-03-04,Bullish,Bearish,Whatva waste of money 🤣🤣🤣🤣🤣🤣 $AAPL $MSFT $SPCE $SPY,label_noise,no,'waste of money' contradicts the bullish tag
+12,GOOGL,2021-07-23,Bullish,Bearish,$GOOGL SELL EVERYTHING 😂😂😂,sarcasm_irony,unclear,"'SELL EVERYTHING' with laughing emoji, likely mocking sellers"
+13,MSFT,2021-11-09,Bullish,Bearish,"$SPY Late session sell off put me -$135 on the day. No worries tho! I’m still averaging $300 per week with my vertical put strategy. Consistent, risk managed trades, daily! Check out www.legacyoptionstrading.com for details! $SPX $AAPL $MSFT $TSLA",news_or_bot,unclear,advertisement for an options service
+14,AAPL,2020-05-13,Bearish,Bullish,"@OptionsPlayers $AAPL steve, loving the aapl play from yesterday n today!! 300 by eow?? OP 😍😍😄",label_noise,no,enthusiastic about an AAPL play but tagged bearish
+15,PLUG,2022-11-18,Bearish,Bullish,"@Tom2Go @Eelco1054 lol truth is I’m a bigger hydrogen bull than all of you on this board. I’m just not delusional to overall market trends. 
+
+I will buying a. Rap ton of $PLUG after doge hits the moon. That’s where the pump is, he’s in his own bull cycle now and there’s too many catalysts to ignore the potential gains.",other,unclear,bullish on PLUG long term but waiting for a lower entry
+16,GME,2019-12-23,Bearish,Bullish,$GME is a lost cause.. ready for them to go belly up any day now,other,yes,"explicitly bearish text, matches the tag; model misread"
+17,F,2021-07-01,Bullish,Bearish,"@nyjmitch 
+$F is behind the curve, get out while you're ahead",label_noise,no,'get out while you're ahead' contradicts bullish tag
+18,SPY,2020-12-29,Bearish,Bullish,"$SPY Futures 3,740.38 sellers here this wont hold 3740 just like cash didn't!
+ i guess GOP majority Sentate is gunna up Stimulus Checks by +230% so the futures are ripping!",sarcasm_irony,yes,"mocks futures rally, expects support to break"
+19,F,2022-05-05,Bearish,Bullish,$F lookin good so far ⚰️💀⚰️💀,slang_or_emoji,yes,coffin and skull emoji = bearish
+20,BA,2022-04-12,Bullish,Bearish,$BA I really like to see more postings by bulls then bearish posting by fud and bot,other,unclear,complaint about bear posts; no price view
+21,SPY,2021-12-14,Bullish,Bearish,$spy it is always good to expect worse ahead of Fed.,other,unclear,cautious wording; ambiguous under a bullish tag
+22,AMC,2022-06-14,Bearish,Bullish,$AMC congrats on another day of “winning” bafoons… truly remarkable accomplishment for y’all!! Keep it up!!!!!,sarcasm_irony,yes,scare quotes around winning
+23,BB,2022-02-11,Bullish,Bearish,$BB and just like that...its gone,label_noise,no,'its gone' describes a drop; tagged bullish
+24,AMD,2019-03-08,Bearish,Bullish,$AMD bullish at $16,needs_price_context,unclear,"'bullish at $16' implies bearish at the current, higher price"
+25,MSFT,2020-11-10,Bullish,Bearish,"$MSFT Hello! Extreme values detected, new support lines drawn!",news_or_bot,unclear,automated support-line alert
+26,QQQ,2021-07-14,Bullish,Bearish,"$QQQ $SPY $DIA $TQQQ
+
+higher lows = bad news for 🐻",slang_or_emoji,yes,bad news for bear emoji
+27,AMZN,2020-08-06,Bullish,Bearish,"$AMZN Chief Executive Officer Jeff Bezos sold shares worth $3.1 billion in the e-commerce company in recent days, regulatory filings showed on Wednesday. More interesting possible related subjects here http://psce.pw/BestMJStocksOnWallStreet",news_or_bot,unclear,headline about insider selling plus spam link
+28,GOOGL,2019-08-13,Bullish,Bearish,$googl another big tell on mkt imo before it’s 🎯a.  Needs more chop chop before the boom but the huckleberries are fresh.  Few more weeks /months of chop in general.  🐒🍌,slang_or_emoji,unclear,slang-heavy; mild bullish lean
+29,NFLX,2021-04-05,Bearish,Bullish,"$NFLX Market up up & up ,  can has been kicked down the road for bigger pop",other,unclear,"market up but 'can kicked down the road', bearish lean"
+30,NVDA,2019-04-15,Bearish,Bullish,$NVDA watch nvda here . follow me for more clean charts,news_or_bot,unclear,"self-promotion, no direction"
+31,AMC,2022-04-20,Bearish,Bullish,$AMC Today's pop and.......AH 😄,slang_or_emoji,yes,expects the pop to fade after hours
+32,NIO,2020-01-03,Bullish,Bearish,$NIO see you at $6,needs_price_context,unclear,price target only
+33,AMC,2021-03-16,Bullish,Bearish,"$AMC 
+If it is true and the general public owns 80% plus of the stock the Hedgies are in big trouble. If we can get a majority to agree to a sell range this is very bad news for them.",other,yes,"squeeze reasoning, bad news for hedge funds = bullish"
+34,NVDA,2019-01-10,Bearish,Bullish,"@AdamAlpha Inverse on $AMD, $AAPL, and $NVDA. Some of the worst performing stock on $SPY... Looking to get paid tomorrow.",options_or_short_position,yes,"inverse position, expects to profit from a drop"
+35,AMC,2022-05-03,Bullish,Bearish,"$AMC hedgies, fud off 🤣🤣⛱",slang_or_emoji,yes,'fud off' to hedge funds
+36,DIS,2021-03-17,Bullish,Bearish,$DIS looks like the right loser finally sold.,other,unclear,weak hands selling read as bullish
+37,DIS,2022-07-27,Bearish,Bullish,$DIS … Imagine you invested in this company eight years ago because today eight years later it’s worth the same price. Great investment.,sarcasm_irony,yes,'Great investment' after flat 8 years
+38,AMD,2021-11-08,Bearish,Bullish,"$AAOI Since 2017-08-01: AAOI $100.48 to $5.70 (-94%), $AMD $13.88 to $151.50 (+1,091%)... Just sayin' but literally any other random stock would have done better.",multi_ticker_mixed,no,praises AMD's gains versus another ticker; tagged bearish
+39,AAPL,2022-01-26,Bullish,Bearish,$AAPL Where's the Bear flag ?,question,yes,"rhetorical question, no bear flag in sight"
+40,AMC,2021-04-07,Bullish,Bearish,"$AMC go ahead jump in S oh S and be a bag holder on a fake pump. Some people are going to learn the hard way. 
+
+https://finance.yahoo.com/news/investor-alert-law-offices-howard-235000811.html",multi_ticker_mixed,unclear,"bearish talk is about SOS, tag is for AMC"
+41,QQQ,2022-06-23,Bearish,Bullish,"$QQQ The more the NASDAQ fails at this resistance level, the higher the odds of breaking the June low before a breakout above the May closing low.",other,yes,"technical analysis, expects breaking the June low"
+42,F,2022-11-10,Bearish,Bullish,$AMZN $tsla $aapl $f $meta ... excellent  ... 🐻❤😈🤑🇺🇸 ... https://www.reuters.com/world/us/abortion-trump-dash-republican-hopes-red-wave-2022-11-09/,slang_or_emoji,unclear,emoji string plus political link; bear emoji
+43,BABA,2021-08-23,Bullish,Bearish,$BABA 155 battleground. Fun!,neutral_or_no_opinion,unclear,no clear direction
+44,AMD,2019-09-13,Bullish,Bearish,"$AMD Well, those that are holding 32.00 calls expiry today are toast. Sorry people, options is a dangerous way to do the market.  Way more dangerous than the option pumpers want you do believe.  Maybe cheaper to play but a loss is a loss no matter how cheap.",options_or_short_position,unclear,calls expiring worthless; bearish wording
+45,QQQ,2021-02-16,Bearish,Bullish,$QQQ been sitting on $SQQQ for last couple of weeks. Just waiting... Happy to keep waiting.,options_or_short_position,yes,holding an inverse ETF while waiting
+46,TSLA,2020-03-31,Bearish,Bullish,$TSLA off-road capabilities 👍,label_noise,no,positive remark; tagged bearish
+47,PLUG,2022-10-25,Bearish,Bullish,"$PLUG Michael Blum, an analyst at Wells Fargo, also came away from the Plug Symposium feeling less than charged up about the stock. Before the weekend, Blum reduced his price target on Plug's stock to $21 from $29, maintaining an equal weight rating. While Plug Power projects revenue of $20 billion in 2030, Blum is skeptical. According to TheFly.com, Blum characterizes the 2030 forecast as ""ambitious"" and a ""blue sky scenario."" 
+ 
+ 
+Next target price is 12$",news_or_bot,yes,analyst price-target cut
+48,BB,2022-12-13,Bullish,Bearish,"$BB WS thieves are so predictable. Algos pump pre market on marginal news just to  sell off and trap retail investors. Guess what, CPI is slightly down but inflation is still with us and feds will hike rates again. No reason to spike 700 point pre market.",label_noise,no,expects a sell-off; tagged bullish
+49,AAPL,2022-11-16,Bullish,Bearish,"$TSLA $AMZN $AAPL $GOOG $GOOGL Looks like stock market could crash soon due to Gas Prices went up, Inflation(Merchandise prices keep going up on the stores), high theft going on the retail stores, homeless rising in US Across all states, Home APR Went up 7.15%) - going to be crazy for sure.",label_noise,no,predicts a market crash; tagged bullish
+50,F,2022-06-06,Bearish,Bullish,"$F so now you’re pledging just 50% EV by 2030, a target you’ll miss like all the others you set? if that’s not a dedicated commitment to ICE pollution I don’t know what is. way to lead, Ford.",other,yes,criticizes Ford's EV plan; text supports the bearish tag
+51,SPY,2019-09-26,Bullish,Bearish,$SPY CNN the fraud of all frauds has Andy McCabe on a known perjurer and habitual liar discussing the Ukraine issue LMAO,other,unclear,"political rant, no price view"
+52,AMC,2022-01-21,Bullish,Bearish,$AMC 1st degree Grand Larceny is when someone steals over a million. Up to 25 years in prison. These m’fers deserve the death penalty.,other,unclear,anger at short sellers; the bullish view is implied
+53,NIO,2021-04-23,Bearish,Bullish,"$NIO buying at sub 35. Just waiting patiently! Nio barely moves  on great news but it seems on no news it tends to follow its bearish trend. Patience will pay off on key growth stocks if you wait a few weeks to scale into a position!
+Looking for  $PLTR 18$ CHPT 15$ $STPK 15$ and $CCIV 15$ 
+Trading companies that can afford to pay off debt and have high profit margin for now. Market is on thin ice!",other,yes,"waiting to buy lower = bearish near term, matches the tag"
+54,AMC,2022-03-14,Bullish,Bearish,"$AMC nothing has changed, they are digging deeper graves.",other,yes,"shorts digging deeper graves, implied squeeze"
+55,NIO,2019-12-27,Bearish,Bullish,$NIO .... and we wait for ER.,neutral_or_no_opinion,unclear,waiting for earnings
+56,NFLX,2021-12-02,Bearish,Bullish,"$NFLX let’s see the highest high, 700 cheerleaders!",sarcasm_irony,yes,mocking cheerleaders
+57,DIS,2019-12-03,Bullish,Bearish,$DIS 148.80 to start testing 149s,needs_price_context,unclear,price level test
+58,SNAP,2020-05-01,Bearish,Bullish,"$SNAP What strength and resilience, what a gift, to the moon and beyond to alpha centauri....i think that about sums up all the pump quotes for the stock.",sarcasm_irony,yes,mocks pump quotes
+59,MSFT,2021-08-18,Bearish,Bullish,If only trump was still president $NRXP $SGOC $ORPH $DKNG $SOFI $BABA $DIA $UPST $ROKU $PINS $PENN $BA $FUBO  $SPY $AAPL $AMD $AMC $GME $HOOD $FB $MSFT $NVDA $WISH $CLOV $BB $MRNA $PFE $F $TSLA $LCID,news_or_bot,unclear,cashtag spam with political remark
+60,SHOP,2022-03-02,Bullish,Bearish,"$Qqq pump everything except meme garbage like $shop. 
+
+Destroy shop",multi_ticker_mixed,no,bearish on SHOP specifically; tagged bullish
+61,SNAP,2020-01-27,Bearish,Bullish,$SNAP ignore everything!   Buy buy buy,sarcasm_irony,unclear,'Buy buy buy' likely mocking; tagged bearish
+62,MSFT,2022-05-04,Bullish,Bearish,$MSFT $AAPL $QQQ $SPY VIX continues to collapse. Lets break below 28 and then 26!!,other,yes,falling VIX is bullish for stocks
+63,DIS,2020-04-30,Bearish,Bullish,"$DIS First off, long term, very bullish. However, best case scenario for parks, in Florida is June 1, with 50% capacity.  And living in Florida, I know they will max out, just look at what is going on with other places in the state when they reopen. Florida is a tourism economy. But at 50% capacity, that still equals 50% revenue. Disneyland may not open until September with same phases/ restrictions.  Bottom line, this is currently overpriced and will dip again. We should be at 140+ by the fall, unless things go bad and States have to begin to shut down once again. I am waiting and will join in again when this foggy future becomes a little more clear. GLTA.",other,yes,long-term bullish but near-term bearish; the tag follows the near term
+64,AAPL,2020-11-12,Bullish,Bearish,$AAPL Straws are working suck harder.,slang_or_emoji,unclear,"crude, direction unclear"
+65,F,2020-07-30,Bearish,Bullish,"$F  The Federal Reserve left interest rates near zero and vowed to use all its tools to support the recovery from an economic downturn that Chair Jerome Powell called the most severe “in our lifetime.” In a virtual press conference, he said: “The path forward for the economy is extraordinarily uncertain, and will depend in large part on our success in keeping the virus in check."" He also noted that there are signs that increases in infections are starting to weigh on activity. In its statement announcing the policy decision, the Federal Open Market Committee repeated prior language that the pandemic “poses considerable risks to the economic outlook over the medium term” and that the federal funds rate would remain near zero “until it is confident that the economy has weathered recent events and is on track to achieve its maximum employment and price stability goals.” Powell also told reporters that supporting the recovery would need help from both monetary and fiscal policy. = FAIL",news_or_bot,unclear,Fed news excerpt
+66,BA,2020-12-10,Bearish,Bullish,$BA 225 in the near future,needs_price_context,unclear,price target only
+67,BABA,2021-06-08,Bullish,Bearish,$BABA struggling with 215.80s,needs_price_context,unclear,"struggling at a level, bearish lean"
+68,META,2019-10-04,Bearish,Bullish,$FB A Snapchat rival?! They’ve been doing this ever since snap was released. Time to innovate and monetize Zuck. Old news my friend.,other,yes,dismisses a Facebook product as old news
+69,BA,2022-11-01,Bearish,Bullish,💵 Nice FREE #OptionsTrading alert on $BA!!! 💰,news_or_bot,unclear,options alert spam
+70,SNAP,2021-08-19,Bullish,Bearish,$SNAP will close my puts tomorrow,options_or_short_position,yes,closing puts = covering a bearish bet
+71,BABA,2022-05-25,Bearish,Bullish,$BABA last chance to escape over $80.,other,yes,"'last chance to escape' is bearish, matches the tag; model misread"
+72,AAPL,2021-05-27,Bullish,Bearish,$AAPL aaaaand all of todays progress is now gone,label_noise,no,describes losing the day's gains; tagged bullish
+73,NIO,2022-08-19,Bullish,Bearish,"$NIO The stock market has become a complete slug, noone really investing just retail gamblers getting raped. Longs in a coma whilst bears think there winning. 2022 the biggest hustle since the dot com fiasco, common denominator yep corruption in the USA.",other,unclear,"long holder venting; tag reflects the position, text the mood"
+74,QQQ,2022-03-23,Bullish,Bearish,$QQQ housing to tank.,label_noise,no,'housing to tank'; tagged bullish
+75,SNAP,2019-05-13,Bearish,Bullish,$SNAP it’s going viral over Instagram!,other,unclear,"viral product news, positive; tagged bearish"
+76,AMZN,2022-03-31,Bullish,Bearish,"$AMZN  $3,300 Broken.. God help us… I hate to say it but we may be seeing lower from here.",label_noise,no,expects lower prices; tagged bullish
+77,SHOP,2019-10-31,Bearish,Bullish,$SHOP  how many years it takes for annualized sales of 1.56B to equal SHOP's current mkt cap with sustained 50% growth https://lmgtfy.com/?q=1.56+times+1.5+times+1.5+times+1.5+times+1.5+times+1.5+times+1.5+times+1.5+times+1.5&s=g,other,yes,valuation argument implies overvalued
+78,SNAP,2019-12-17,Bearish,Bullish,"$SNAP there it is!! The sell signal to BUILD THAT SHOULDER!!! Nice upper wick. Cute attempt through, Snappers 😂😂🗑🗑🥊🥊👎👎👎",sarcasm_irony,yes,mocking the bounce
+79,NIO,2020-06-24,Bullish,Bearish,$NIO just hold some cash and prepare for a Serious short at open... it looked enticing right now Under 7 but market has a way to go down and shorts will use it to their advantage. This is their bull trap Before they nail it Hard. We will squeeze them for sure but they have a lot of room to bury us and scare us for a bit! GLTA! We will be fine in the long run,options_or_short_position,unclear,"short-term short, then expects a squeeze"
+80,BB,2021-05-20,Bullish,Bearish,$BB today they drop the hammer...,needs_price_context,unclear,direction of the hammer unclear
+81,NFLX,2020-03-06,Bearish,Bullish,"In fact, all my shorts are getting crushed today $TSLA $SHOP $NFLX $AMZN $ZM",options_or_short_position,yes,poster is short; stocks rising hurts the position
+82,QQQ,2022-08-26,Bullish,Bearish,"$QQQ Something for bulls, stop focusing on tech which is over crowded by hedge funds (see latest filling, huge concentration). 
+Buy commodities , they're mooning right now and any dovish jpow speech they moon even more. 
+Winter is coming.",multi_ticker_mixed,no,"says stop buying tech, buy commodities; tagged bullish on QQQ"
+83,SNAP,2019-01-24,Bullish,Bearish,$SNAP  $6.50 very soon,needs_price_context,unclear,price target only
+84,SNAP,2021-08-16,Bullish,Bearish,$SNAP to $110 by EOY 🖊that down,needs_price_context,unclear,price target only
+85,AAPL,2019-05-08,Bearish,Bullish,This man is going to win us a trade war!! I’m beyond excited 😜 $DJIA $NASDAQ $SPY $AAPL $AMZN $BABA $MU $X,sarcasm_irony,yes,'win us a trade war' with winking emoji
+86,DIS,2019-12-03,Bearish,Bullish,"$DIS Once this hits $145, I’m bullish again ... and this is going to go way up! $160 end of year",other,yes,waiting for a drop before turning bullish
+87,NVDA,2020-12-15,Bearish,Bullish,$AMD way better than $NVDA,multi_ticker_mixed,yes,AMD better than NVDA; bearish on NVDA
+88,AMC,2021-12-16,Bullish,Bearish,$AMC judgement day is coming for the 🌈🐻😂🚀🚀🚀,slang_or_emoji,yes,mocking bears with rocket emoji
+89,AMD,2022-12-14,Bullish,Bearish,"$AMD great company, garbage stock",label_noise,no,'garbage stock'; tagged bullish
+90,GME,2021-12-16,Bearish,Bullish,"$GME Dude, nice squeeze",sarcasm_irony,unclear,'nice squeeze' likely sarcastic
+91,AMC,2020-06-11,Bearish,Bullish,$AMC $UBER $GRUB we need a vaccine asap https://twitter.com/WakeUp2Politics/status/1270849661637668866?s=19,other,unclear,vaccine needed; macro remark
+92,SPY,2019-01-16,Bullish,Bearish,$SPY look at that NASTY spike...its beautiful...,slang_or_emoji,yes,'NASTY spike' used positively
+93,MSFT,2020-05-08,Bearish,Bullish,"$SPY $AAPL $MSFT 
+
+Over the weekend + Monday open",neutral_or_no_opinion,unclear,no content
+94,BABA,2019-01-24,Bullish,Bearish,$BABA This dude is about to go bankrupt! Good riddance asswipe!,other,unclear,"insult to another user, no price view"
+95,TSLA,2020-11-13,Bullish,Bearish,$TSLA yet another day to endure Bulls.,other,unclear,tired of bulls; bearish lean despite bullish tag
+96,NFLX,2019-02-25,Bullish,Bearish,$NFLX watching so close to pull trigger 💲💲,neutral_or_no_opinion,unclear,"watching, may buy"
+97,AAPL,2021-04-23,Bullish,Bearish,$AAPL Russia pulling troops from near Ukraine border...,news_or_bot,yes,geopolitical news that is good for stocks
+98,NVDA,2020-02-28,Bearish,Bullish,"$TTD $AMZN $SHOP $NVDA LETS GET THIS CORRECT: coronavirus did not take this market down, was only a diversion.  THE RICH BOYS took this down. Talk about double down",other,unclear,conspiracy rant about the drop
+99,NFLX,2021-10-15,Bullish,Bearish,$NFLX just holding this down for now ...no run up to earnings next week .....,other,unclear,"holding, no run-up expected"
+100,QQQ,2022-09-23,Bullish,Bearish,"$SPY $TSLA $AMD $QQQ REVERSAL, BEAR. COVER",options_or_short_position,yes,tells bears to cover
+101,META,2021-02-16,Bullish,Bearish,$FB so far has not succeeded with any of their HW products. There is loss of trust and the company has become very controversial.,label_noise,no,criticizes Facebook; tagged bullish
+102,META,2019-08-21,Bearish,Bullish,$FB the future of FB.,neutral_or_no_opinion,unclear,no content
+103,AMD,2021-10-15,Bearish,Bullish,$AMD what a fight!!! Go Bruins Fight fight fight,slang_or_emoji,unclear,sports chant; likely sarcastic
+104,GOOGL,2021-11-04,Bearish,Bullish,"$CAR if you have extra $100k available pre market and looking to maximize 30% return today this is where you all want to do that! 
+
+    🧞‍♂️💲 $TSLA $AAPL $GOOGL $AMZN 🧞‍♂️",news_or_bot,unclear,promotion for another ticker
+105,GOOGL,2022-02-10,Bullish,Bearish,$GOOGL Dumping in Germany 🧐. Any reason?!,question,unclear,asks why it is dumping
+106,AAPL,2021-12-30,Bearish,Bullish,"$SPY COVID is infecting everyone on a  record pace everyday, and high inflation are reducing money from hard working families everywhere!  but it is good to know the 1% are getting richer as SPY hit new ATH each day!   I regret voting for Biden instead of Trump.  If I knew Biden would be even worse than Trump, I would had voted for Trump.  Won't make that mistake again in 2024! LET GO BRANDON!  $AAPL $TSLA $AMZN $MSFT",sarcasm_irony,unclear,political rant about the market
+107,BABA,2020-11-16,Bearish,Bullish,$BABA Bears want lower they will succeed,other,yes,text supports the bearish tag; model misread
+108,BABA,2020-12-18,Bullish,Bearish,$BABA baba call for dt selling eod,options_or_short_position,unclear,expects selling at end of day
+109,AAPL,2020-03-11,Bearish,Bullish,$SPY $SPXL $SPXS $AAPL $MSFT $DJIA $NASDAQ $VIX $BA $XOM $FB $BABA $GOOG $GOOGL $DIS $IBM $JPM $KO $NFLX $QQQ $QCOM stocks don’t just bounce +- 3 to 8 % when they are structured strong. Fiscal and monetary policy are scrambling to keep economy going.. feds are scheduled to cut another 50 to 75 basis points next week.... they just cut 50 about 2 weeks ago.. this is not a bull market. They know it’s gonna fall they are just trying to make a cushion so the fall won’t hurt too bad.,other,yes,macro argument that the market is fragile
+110,BB,2019-02-28,Bearish,Bullish,"$BB Personally I want to own an up and coming, innovative tech company. Not a patent troll company suing everyone for decade old patents",other,yes,calls BB a patent troll
+111,AMD,2022-02-17,Bearish,Bullish,"$NVDA $AMD I like comps, AMD has just as much growth with multiples half the size.",multi_ticker_mixed,yes,prefers AMD over NVDA
+112,SNAP,2021-08-24,Bearish,Bullish,"$SNAP  take  the gains and run , calls up nicely yesterday. Take the gains !!",options_or_short_position,yes,take gains on calls = sell
+113,SPY,2019-08-02,Bearish,Bullish,$SPY cross 291.4 and its a go for bounce,needs_price_context,unclear,level needed for a bounce
+114,NVDA,2021-03-05,Bearish,Bullish,"$AMZN $NVDA $ROKU $SQ 4/5 this morning with $SPLK the only loser. 
+ 
+Best morning this week...",other,unclear,brags about winning trades; position direction unknown
+115,QQQ,2022-11-07,Bullish,Bearish,$SPY All politicians suck..But that said the Democrats will put us out of business much quicker and probably in World War 3. VOTE REPUBLICAN TUESDAY.  Must get out and vote. You want to see Dow up 1000 points Wednesday? Take both the house and Senate. This country is in a deep hole and we need to start digging out. $DIA $QQQ $AAPL $TSLA,other,unclear,political call for a market rally
+116,AAPL,2022-08-04,Bearish,Bullish,"$AAPL  seems like a gamma squeeze. Tons of ITM options, likely to be exercised to collect the dividend. After that…",options_or_short_position,yes,gamma squeeze then likely drop
+117,AMZN,2022-12-01,Bullish,Bearish,"$AMZN  
+Black Friend and cyber Monday result article dropping tomorrow 12/1/22 we will see $110 by Friday",needs_price_context,unclear,price target after a sales report
+118,AAPL,2021-08-17,Bullish,Bearish,$AAPL headed to $156 this week!,needs_price_context,unclear,price target only
+119,F,2021-10-20,Bearish,Bullish,"$F I was in when this stock was $4 something last year. Supply chain shortages will cause this to drop to $13 after earnings. Just Hodl, as it will bounce back by Summer to $18. Good long term, poor short term. Holding is easy though",other,yes,long-term bullish but expects a near-term drop
+120,NIO,2021-05-17,Bearish,Bullish,$NIO 60+ next week?...,question,unclear,asks about a higher price
+121,AMZN,2019-07-11,Bearish,Bullish,"$AMZN 
+
+Opening call spreads expiring tmrw. This is hard resistance (ATH), and has way over extended out of BB.
+
+Not saying it’ll go down but it can’t go tits up anymore",options_or_short_position,yes,call spreads at resistance; capped upside
+122,SHOP,2021-03-18,Bullish,Bearish,$AMZN $TSLA $SHOP NASDAQ and  BONDS such a manipulated market,other,unclear,complains about manipulation
+123,SNAP,2021-10-19,Bearish,Bullish,"$SNAP $TWTR $FB 
+
+With the world going back to normal I think this is the time to sell social media . The stocks are heading for a consolidation",other,yes,reopening means sell social media
+124,AMZN,2020-03-18,Bullish,Bearish,"$AMZN  Option calls fat as all get out, this holding hard for todays down turn..",options_or_short_position,yes,calls holding up during a down turn
+125,AAPL,2022-10-19,Bearish,Bullish,$AAPL Time to shake out all of those weekly calls,options_or_short_position,yes,shaking out weekly calls = drop
+126,NIO,2020-08-18,Bearish,Bullish,$NIO PT 11.50. break 11.50 then gap fill down to 9.50 then will go long,options_or_short_position,yes,expects a fall to 9.50 before going long
+127,NIO,2019-08-27,Bullish,Bearish,$NIO whats your average bulls?,question,unclear,asks bulls their average cost
+128,MSFT,2022-03-04,Bullish,Bearish,$MSFT Microsoft halts sales and services in Russia,news_or_bot,unclear,headline about halting sales in Russia
+129,AMC,2022-01-12,Bullish,Bearish,"$AMC commence carpet bombing 
+ 
+https://www.youtube.com/watch?v=lVehcuJXe6I",slang_or_emoji,unclear,'carpet bombing' unclear direction
+130,BB,2019-10-28,Bearish,Bullish,$BB Yawn....Market has never co-related BB price with MSFT....Maybe BB earns $10 mil from the jedi transaction....over 10 years....#nonstory,other,yes,dismisses the news as a non-story
+131,SPY,2022-06-02,Bearish,Bullish,$SPY we need to open up the pipelines,other,unclear,energy policy remark
+132,NIO,2019-12-09,Bearish,Bullish,"$NIO @Chadcooke002 Zack upgrade from the US, turned out to be cousin Zhang from Shanghai.",other,unclear,mocks a fake analyst upgrade
+133,AMD,2022-09-26,Bullish,Bearish,"$AMD This stock started to act like its going bankrupt, please fookin pump for my calls sake.",options_or_short_position,unclear,"stock acting bankrupt, begging for a pump for calls"
+134,BABA,2022-03-07,Bullish,Bearish,"$BABA Given big institutions and banks exiting Russia market, where do you think the most logical place to park their funds? The answer is obvious - Nasdaq. The situation could be worst if the NATO / EU are dragged into the picture.   
+  
+With the only stable USD currency in the  world trading  n SWIFT, and especially in this. VUCA world,  US market has huge growth potential . Foresee huge inflow of funds pouring into Nasdaq. Solid company like BABA. Would benefit",other,unclear,argues money flows to Nasdaq
+135,AAPL,2022-07-21,Bullish,Bearish,$TSLA $SPY $AMZN $AAPL I will grab $TSLA at 740 again! Bulls dont buy yet! lets this pullback finish!,multi_ticker_mixed,unclear,will buy TSLA lower; tag is for AAPL
+136,TSLA,2021-01-22,Bullish,Bearish,$TSLA dudes w puts looking like,options_or_short_position,unclear,mocking put holders
+137,AMZN,2021-12-07,Bearish,Bullish,"$AMZN take half the internet down, stock goes up",sarcasm_irony,yes,outage yet the stock goes up
+138,AAPL,2021-01-22,Bullish,Bearish,$AAPL 155 next week,needs_price_context,unclear,price target only
+139,SPY,2021-02-22,Bearish,Bullish,"$SPY $SPX last Tuesday Feb 16th 2021 was up over 80% its  52 week low by 80%!
+Making it the fastest Bull Market in history!",other,no,celebrates the fastest bull market; tagged bearish
+140,NIO,2020-06-18,Bullish,Bearish,$NIO @HarryParatestes @Robbie67 there goes your BIG pullback dream down the drain 😂,slang_or_emoji,yes,mocks pullback hopes
+141,AMD,2022-05-24,Bullish,Bearish,"$UPST Bought puts, expect $45 tomorrow , maybe $50. 🤐 $SPY $TSLA $AMD $AAPL",multi_ticker_mixed,no,bought puts on another ticker; tag is for AMD
+142,BB,2021-07-15,Bearish,Bullish,"Most excellent day $25,000+🇨🇦 in profits = 4.7%+ in 24 hours. Premarket shorted and now covered all but Ford, all in the profits re $bb $f $tsla $spce  .... watch Ford go 13, 12, 11s, would not be surprised to see lower re due diligenc.   Good health and trading to all my friends, followers, haters and those on block for jawboning. There never will be a cure for Coronavirus Rex and the demented economy at large. Enjoy the Armageddon Depression. tdtiahth  @Profit_Maker  https://stocktwits.com/Profit_Maker  🐻❤ $spy in queue for sub 300s.",options_or_short_position,yes,"shorted and covered, expects Ford lower"
+143,TSLA,2022-08-15,Bearish,Bullish,"$tsla hitting demand. Watch their reaction to tell you how this week will go for them…!📉📈
+
+We will be POSTING Trade-Ideas 15mins before market open. 
+📈FOLLOW+📉
+And BE READY!
+$nasdaq",news_or_bot,unclear,trade-idea promotion
+144,NFLX,2020-08-07,Bearish,Bullish,$NFLX In short summary. Binging watching is over. Economy is picking up steam😉,other,yes,reopening ends binge watching
+145,BA,2021-10-08,Bearish,Bullish,$BA told you guys!!! $222 eod,needs_price_context,unclear,end-of-day price call
+146,AMC,2022-04-05,Bullish,Bearish,$AMC Lol hedgies big mad this morning,slang_or_emoji,yes,mocks hedge funds
+147,AMD,2019-12-20,Bullish,Bearish,$AMD💚We Are Selling Like HOT CAKES💚,slang_or_emoji,unclear,'selling like hot cakes' ambiguous
+148,QQQ,2020-01-02,Bearish,Bullish,"$SPY $QQQ we had two consecutive down days after like a dozen+ record setting up days and, really, that's all the bears could get. Now back to the constant grind up. Hope you guys sent a holiday card to Powell because not-QE'ing to infinity is working!",sarcasm_irony,yes,sarcastic about the Fed-driven grind up; bearish stance
+149,TSLA,2021-07-09,Bullish,Bearish,$CLSK volume is low. To move this stock it’s nothing. Common $TSLA buy this turd out 😂. Elon needs some more clean energy,multi_ticker_mixed,unclear,joke about TSLA buying another stock
+150,BA,2022-12-27,Bullish,Bearish,$BA recession happen here from 2019-2022. That’s all I have to say. Red 3 years straight for first time since 1970.,other,unclear,claims a recession; bearish lean despite bullish tag
+151,TSLA,2019-02-28,Bullish,Bearish,$TSLA elon is going to announce he is a fraud tomorrow. Tesla bankrupt and also that his cholesterol is high,sarcasm_irony,yes,absurd claims mock bearish rumors
+152,AMD,2021-06-14,Bearish,Bullish,$AMD go team go! Fight fight fight! 😆,sarcasm_irony,yes,cheering as mockery
+153,NIO,2020-09-02,Bearish,Bullish,$NIO swung $18.78 to $19.40 long...made up for my premarket premature cover blunder..lol... will buy again low 19s for another swing...,options_or_short_position,unclear,long swing trade after covering
+154,F,2020-08-27,Bullish,Bearish,$F bulls we need resistance in this stock.,other,unclear,confused wording
+155,AMC,2021-09-28,Bearish,Bullish,"$AMC  
+$70 We own the float 
+$60 We own the float 
+$50 We own the float 
+$40 We own the float 
+$10 We forgot to sell",sarcasm_irony,yes,mocks 'we own the float'
+156,NIO,2019-07-26,Bullish,Bearish,$NIO watch this drop in the last 5 minutes,needs_price_context,unclear,expects a drop into the close
+157,BB,2022-03-11,Bullish,Bearish,$PLTR $SOFI $NIO $BB $TTD $AMC - down on macro geopolitical bullshit,other,yes,"drop blamed on macro, not fundamentals"
+158,MSFT,2021-02-09,Bearish,Bullish,Markets high on its own supply #papermoney $pslv $gme $amc $BTC.X $DOGE $DJIA $aapl $MSFT,sarcasm_irony,yes,market high on its own supply
+159,QQQ,2021-03-26,Bearish,Bullish,"$QQQ ah shit we’re rising on falling volume, not looking super great short term, probably more dips to buy soon 😞",other,yes,"rising on falling volume, expects dips"
+160,F,2020-05-01,Bullish,Bearish,"$WKHS  $AMRN $HTBX $VRNA  $F $TRNX $FCEL This doesn't sound good.  
+Forbes, Nasdaq, The Street, CNBC, & All the rest, running the same headline 🤦🏻‍♂️ 
+ 
+Stocks Fall, Dow Loses 400 Points After Trump Threatens New Tariffs On China https://www.forbes.com/sites/sergeiklebnikov/2020/05/01/stocks-fall-dow-loses-400-points-after-trump-threatens-new-tariffs-on-china/#32ae447758e3 
+U.S. stock futures slide as Trump threatens new tariffs on China 
+Nasdaq  3h  https://www.nasdaq.com/articles/u.s.-stock-futures-slide-as-trump-threatens-new-tariffs-on-china-2020-05-01-0 
+Dow Futures Tumble as Trump Threatens China Coronavirus Tariffs https://www.thestreet.com/investing/dow-futures-fall-trump-threatens-china-coronavirus-tariffs 
+What to watch today: Dow to drop as Trump threatens China tariffs https://www.cnbc.com/2020/05/01/what-to-watch-today-dow-to-drop-as-trump-threatens-china-tariffs.html  
+Coronavirus: Markets fall as Trump threatens China tariffs over pandemic https://www.msn.com/en-gb/money/news/coronavirus-markets-fall-as-trump-threatens-china-tariffs-over-pandemic/ar-BB13svPl 
+Coronavirus: Markets fall as Trump threatens more China tariffs over pandemic May 1, 2020, https://finance.yahoo.com/news/coronavirus-stocks-slide-markets-trump-china-threat-081016952.html",news_or_bot,no,headline about a market drop; tagged bullish
+161,AAPL,2019-08-15,Bullish,Bearish,"So how about that recession, bubble burst with the 2YR-10YR spread well in the positive again.  $SPY $QQQ $IWM $AAPL",other,yes,recession worries fade
+162,NFLX,2019-05-03,Bearish,Bullish,$NFLX video downloads...its the FUTURE guys...not the past...no one ever downloaded a video yet...get in before the future happens,sarcasm_irony,yes,mocks streaming as old news
+163,SNAP,2020-07-16,Bullish,Bearish,"$SNAP Cracking 23.50 will lead to a small flash crash, then reversal likely",needs_price_context,unclear,crash then reversal
+164,SPY,2022-08-26,Bullish,Bearish,$SPY lol FED bought at higher prices and will be selling for a loss .. think they will sell for a loss,other,unclear,mocks the Fed
+165,PLUG,2022-07-15,Bullish,Bearish,"$PLUG 
+ Perfect time for selling (before earnings) if CEO is too selfish and want to hurt as much as possible company's share prize.",label_noise,no,advises selling; tagged bullish
+166,QQQ,2021-03-30,Bearish,Bullish,"Live. INterday. Long. 
+ACY FILES for BANKRUPTCY. 
+ 
+$spy $qqq $dia $spx",news_or_bot,unclear,headline about another company's bankruptcy
+167,DIS,2022-09-26,Bullish,Bearish,"$DIS bought this pos at $115
+What a mistake",label_noise,no,regrets buying; tagged bullish
+168,AMZN,2021-07-21,Bullish,Bearish,$SPY major cyclical top this economic cycle pushes sp 500 5000-6000 range. Thats going to be peak bubble this decade $GME $TSLA $AMZN,other,yes,"expects a bubble peak, much higher prices"
+169,BB,2020-03-05,Bullish,Bearish,"$BB Everyone bitching yesterday about market roaring back, well, Mr. Market giveth &  Mr. Market taketh!!!😱😱😱 Shellshocked BB investors are quick jump off to the downside and slow to jump on the upside!!! 🤦‍♀️🤦‍♂️🤦‍♀️",other,unclear,describes a drop; tagged bullish
+170,TSLA,2019-11-27,Bearish,Bullish,$TSLA 325 soon. 2pm DIP BABY DIP,needs_price_context,unclear,price target with a dip
+171,AMD,2019-08-13,Bearish,Bullish,$AMD embarassing effort today on a huge green day,other,yes,weak relative to the market
+172,NFLX,2019-03-18,Bearish,Bullish,$NFLX you know this market is fake because none of the competition put a dent in this stock on top of being kevin spacey the tv show,sarcasm_irony,unclear,market is fake
+173,AMC,2021-07-13,Bearish,Bullish,$AMC I never like to see people lose money but the stupidity here and the hate y’all give to those who give realistic bearish facts is why every one in the market hates y’all. TEAM $WISH,other,yes,criticizes AMC bulls
+174,BB,2022-05-20,Bullish,Bearish,"$BB Looks like war is next. Gotta protect those assets in Ukraine. 
+https://youtu.be/6etI2hvXveo",other,unclear,war fear and protecting assets
+175,SNAP,2022-01-26,Bullish,Bearish,"Options: 
+$UPST Puts 90 Jan 28 at .94 
+$GME Puts 100 Jan 28 at 2.10 
+$LAZR Puts 14 Feb 4 at .76 
+$SNAP Puts 25 Feb 4 at .93 
+$ATVI Puts 77 Feb 04 at .39",options_or_short_position,yes,"list of put positions, including SNAP"
+176,BB,2022-05-25,Bullish,Bearish,$BB In the future there will be more digital wars.  Viruses too.  At some point there will be a crippling cyber  virus that disrupts world trade and economies.  Where do you store your information and who do trust to protect your business and personal assets?  Choose wisely.,other,yes,long-term security thesis for BB
+177,GME,2022-10-24,Bearish,Bullish,"$SPY I do feel like $GME will have a part in the global financial system. Liquidity is drier than a camels butthole & people have essentially locked over half the float. Just think if there are synthetic shorts… they would essentially bankrupt not only shorts, but trading platforms & possibly the DTCC.  
+ 
+The bond market is the most important factor, but GME could have a hand in it.",multi_ticker_mixed,unclear,bullish GME squeeze thesis; tag likely refers to SPY
+178,NVDA,2019-11-22,Bearish,Bullish,$NVDA started a long position yesterday at $211.  Held on strong thru out the entire day but didn't like the price action in the last 30 min.  Looking pretty bearish (together with the markets) so I got out with a small loss.  Hoping that this was the right call.  If this thing shoot up to new 52 weeks high tomorrow then I'll be shooting my own self.,options_or_short_position,yes,"exited long, bearish price action"
+179,META,2021-09-30,Bearish,Bullish,"$FB 
+JOE.....Biden COME ON MAN!!
+HIS MARKET NOW!!",other,unclear,political rant
+180,GME,2021-05-13,Bullish,Bearish,$GME SPOOOFING DONE BY HEGIES,other,unclear,blames spoofing by hedge funds
+181,F,2022-05-19,Bearish,Bullish,$F Heading towards $12.15!,needs_price_context,unclear,price target only
+182,AMD,2022-09-28,Bullish,Bearish,"$AMD Now, seriously, 10 months late, clowns. ""BlackRock says it’s shunning stocks because of economic pain ahead from central bank tightening"" time to buy when there are no bulls left.",other,yes,contrarian buy signal
+183,BABA,2021-08-12,Bullish,Bearish,"$BABA for 300k follows, this group sucks.",other,unclear,complains about the group
+184,AMC,2020-08-17,Bullish,Bearish,$AMC where’s that philly retard that said I’ll be holding the bag. You’re right. I’m holding a bag full of cash fat fuck. Enjoy the portfolio slammed through the ground shmuckhead.,slang_or_emoji,yes,insults a doubter while bragging about gains
+185,SPY,2019-08-12,Bearish,Bullish,The yuan is going to breakout Monday over 7.0625 and markets should retest the last weeks lows then back up the truck long. $spy $qqq,other,yes,expects a retest of lows before going long
+186,F,2022-08-04,Bearish,Bullish,"Unbelievable, markets are overdosed on hopium still.
+Euro STOXX 50 futures were up 6 points at 3,735.0, FTSE futures added 8.5 points to 7,399.5, and German DAX futures were higher 47 points at 13,625.0, by 0430 GMT. Asian stocks rose, taking cues from a strong rally on Wall Street after robust economic data and upbeat corporate guidance boosted investor appetite. Oil prices rose as supply concerns triggered a rebound from multi-month lows plumbed in the previous session after U.S. data signalled weak fuel demand.
+USA indices-futures RED 😈 https://www.investing.com/indices/indices-futures
+ASIA, EU GREEN https://www.investing.com/indices/major-indices
+ENERGY GREEN, wow, look at natgas, to da moon, 10$+++ soon forever, https://www.investing.com/commodities/energy
+Today's WSJ headlines https://intodayspaper.cmail19.com/t/ViewEmail/d/F23DAF1355161BBA2540EF23F30FEDED/D26BC6F6CAEB86714BD7C9066BE4161D?alternativeLink=False
+WSJ print edition https://wsjtodaysedition.cmail20.com/t/ViewEmail/d/0DA82450A619C4312540EF23F30FEDED/75AE69E778A6687AA4A88C2FAEAC43DE?alternativeLink=False
+BLOOMBERG Dumb Money Long Opinion 😈 https://www.bloomberg.com/opinion?cmpid=BBD080422_AUT&utm_medium=email&utm_source=newsletter&utm_term=220804&utm_campaign=authers
+$f $tsla $ccl $aapl $meta and more",sarcasm_irony,yes,'overdosed on hopium'
+187,BB,2019-08-29,Bullish,Bearish,$BB  bvr keep pump this shit up and keep deflated.,other,unclear,confused wording
+188,SHOP,2019-04-16,Bearish,Bullish,$SHOP Cool cool cool co coo cool,sarcasm_irony,unclear,'Cool cool cool' ambiguous
+189,SPY,2022-04-20,Bearish,Bullish,$SPY This is the most bullish I have been in years! 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀,label_noise,no,text is very bullish; tagged bearish
+190,AAPL,2022-08-29,Bearish,Bullish,$AAPL it’s time to buy the new $1400 iphone 🤣,sarcasm_irony,yes,mocks the iPhone price
+191,AMD,2019-11-06,Bearish,Bullish,"$AMD Sell AMD in the short run and take profits off its run. Buy back in when it gets back to the 30 - 32 range. No need to take unnecessary risk, realize your profits and trade smart.",other,yes,advises taking profits; text supports the bearish tag
+192,NFLX,2021-11-19,Bearish,Bullish,$NFLX let’s go! You got potentials to give 5-15% to give and take 😂,other,unclear,cheering with laughing emoji
+193,BB,2021-03-15,Bearish,Bullish,$BB that was me there.   Sorry i unloaded 14k shares.   Had to take a little profit off.   got another 15k riding for the long haul.,other,unclear,sold some shares but holding long
+194,AAPL,2021-08-30,Bullish,Bearish,$AAPL 157 is my target ....in coming weeks...,needs_price_context,unclear,price target only
+195,PLUG,2022-01-25,Bearish,Bullish,"$PLUG feb 4 18P .93c
+Part of 5k to 50k challenge",options_or_short_position,yes,put position
+196,NFLX,2022-04-06,Bullish,Bearish,$NFLX psst.....rejected at the KIRBY  and back to 50sma,other,unclear,technical rejection described
+197,AMD,2020-12-24,Bullish,Bearish,"$AMD Gotta love the fake bulls on here. It literally ran so hard this year, and yet it’s a “shit stock” 😂🤦‍♂️",sarcasm_irony,yes,mocks fake bulls
+198,NFLX,2019-01-22,Bearish,Bullish,"$JPM $NFLX $GS all working nicely
+ - $BAC will follow soon",options_or_short_position,unclear,'working nicely' may refer to short positions
+199,MSFT,2021-12-21,Bullish,Bearish,$MSFT struggling to get past 50 dma,other,unclear,struggling at moving average
