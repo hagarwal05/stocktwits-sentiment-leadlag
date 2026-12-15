@@ -1,6 +1,6 @@
 # Does StockTwits Sentiment Lead or Lag Price Moves?
 
-UMD CMSC723 (Fall 2026) course project: Harshil Agarwal, Hyeran Ryu, Marcus Young, Andrew Yu, Yanming Zhang.
+Harshil Agarwal, Hyeran Ryu, Marcus Young, Andrew Yu, Yanming Zhang
 
 We test whether daily StockTwits investor sentiment **leads** (predicts) or **lags** (reacts to)
 stock returns, for 22 heavily discussed tickers over 2019-2022. Three ways of measuring
@@ -10,11 +10,20 @@ sentiment are compared:
 2. a generic sentiment model
 3. FinBERT fine-tuned on StockTwits posts
 
-Both lead/lag tests (cross-correlations and panel Granger tests) and next-day direction
-prediction are run against price-only baselines.
+Each measure goes through lead/lag tests (cross-correlations and panel Granger tests) and
+next-day direction prediction against price-only baselines.
 
-How the setup answers the proposal feedback (data range, timing, chronological split, what is
-new vs. Renault 2017) is in [`docs/proposal_feedback.md`](docs/proposal_feedback.md).
+**Main findings** (details in [`docs/results.md`](docs/results.md)):
+- Sentiment lags returns. Every measure tracks the same day's return (correlation 0.18-0.32)
+  and the previous day's, but not the next day's (-0.03 to +0.01).
+- No sentiment measure improves next-day direction prediction over price features in the 2022
+  test year.
+- Fine-tuning FinBERT on 2018 self-tags is the best way to read the posts: 0.81 accuracy on
+  2019-2022 tagged posts and 0.84-0.90 on human-labeled benchmarks (3-seed means), versus
+  0.60-0.73 for zero-shot FinBERT.
+
+Why the data, timing and splits are set up the way they are is explained in
+[`docs/design.md`](docs/design.md).
 
 ## Repository layout
 
@@ -56,9 +65,9 @@ notebooks/
   02_colab_finetune_and_score.ipynb fine-tuning and scoring on a Colab GPU
 annotation/GUIDELINES.md  error categories and the annotation procedure
 tests/                    unit tests (pytest)
-docs/                     results write-up, proposal feedback notes, bibliography (references.bib)
+docs/                     results write-up, design decisions, bibliography (references.bib)
 data/, models/            generated, git-ignored
-results/                  small result tables and figures committed for the report
+results/                  result tables and figures
 ```
 
 ## Pipeline status
@@ -226,6 +235,6 @@ CPU in minutes. `sentiment.py` uses CUDA, then MPS, then CPU, whichever is avail
 
 ## Citation of data and prior work
 
-The bibliography for the report is in [`docs/references.bib`](docs/references.bib) (34 entries,
-each checked against its DOI, ACL Anthology or arXiv record). Please cite the StockTwits archive
+The bibliography is in [`docs/references.bib`](docs/references.bib) (34 entries, each checked
+against its DOI, ACL Anthology or arXiv record). Please cite the StockTwits archive
 (Li, Al Ansari & Kaufman, 2025) whenever the data is used.
