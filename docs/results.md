@@ -1,11 +1,11 @@
-# Results so far
+# Results
 
 Every number here comes from a file in `results/`, produced by the script named in each section.
 
 ## 0. Dataset statistics (`scripts/dataset_stats.py`)
 
-`results/dataset_stats.csv`; example posts with every model's score in
-`results/dataset_examples.csv` (quote these in a figure, not in running text).
+Full table in `results/dataset_stats.csv`. Example posts with every model's score are in
+`results/dataset_examples.csv`.
 
 | corpus | posts | words/post (mean / median / p95) | vocabulary (all / freq ≥ 5) | self-tagged | bullish share of tags |
 |---|---|---|---|---|---|
@@ -150,10 +150,7 @@ the 20k study-period tagged posts, by post type:
   depends on which side the poster is on. The fine-tuned model gets .862.
 - Questions and irony remain the hardest cases for every model.
 - `results/error_sample_finbert_ft.csv` holds 200 confident fine-tuned FinBERT errors (100 per
-  class) with empty `category` / `notes` columns, for the manual annotation the report asks for.
-  A first look suggests many are label noise or position talk, e.g. a post tagged Bearish that
-  reads "This is the most bullish I have been in years! 🚀🚀🚀", or one tagged Bullish saying
-  "will close my puts tomorrow" (closing a bearish bet).
+  class) for the error annotation in section 7.
 
 ## 5. Lead/lag and prediction with model sentiment
 
