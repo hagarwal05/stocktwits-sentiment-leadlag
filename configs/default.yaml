@@ -49,5 +49,6 @@ sample:
   seed: 0
 
 sec:
-  # SEC requires a User-Agent with a contact address; put your own here before running download_events.py
-  user_agent: "stocktwits-sentiment-leadlag 73979057+hagarwal05@users.noreply.github.com"
+  # SEC asks for a User-Agent with a contact email (sec.gov/os/accessing-edgar-data); replace
+  # the placeholder with your own. SEC rejects some addresses, e.g. GitHub noreply ones.
+  user_agent: "stocktwits-sentiment-leadlag research@example.com"
