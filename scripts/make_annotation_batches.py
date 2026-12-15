@@ -7,7 +7,8 @@ Output: annotation/batch_<name>.csv, one per annotator. Every annotator labels t
         because the question is why the model disagreed with it.
 
 usage: python scripts/make_annotation_batches.py --annotators A B [--overlap 50]
-       (use real names or initials; rerunning overwrites the batch files)
+       (use initials; rerunning overwrites those annotators' batch files, and "model" is reserved
+       for annotation/batch_model.csv)
 """
 from __future__ import annotations
 
@@ -25,6 +26,8 @@ def main():
     ap.add_argument("--overlap", type=int, default=50)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
+    if "model" in args.annotators:
+        raise SystemExit('"model" is reserved for the existing LLM annotation pass; pick another name')
     cfg = load_config()
     errs = pd.read_csv(cfg["paths"]["results"] / "error_sample_finbert_ft.csv")
     errs = errs.sample(frac=1.0, random_state=args.seed).reset_index(drop=True)
