@@ -107,9 +107,11 @@ Figures are in `results/figures/`.
 | earnings event study | `run_event_study.py` | done |
 | robustness checks | `run_robustness.py` | done |
 | figures | `make_figures.py` | done |
+| full results export (release `results-v1`) | `export_results.py` | done |
 
-To reproduce the analysis after `fetch_data.py` (scores are not in the data release, so the
-scoring step runs first; about 2 h per BERT model on an Apple M-series GPU):
+To reproduce the analysis after `fetch_data.py`, run the scoring step first (about 2 h per BERT
+model on an Apple M-series GPU). The finished scores are also published in `results-v1`, but
+the scripts read them from `data/processed/`, so rescoring is the supported path:
 
 ```bash
 python scripts/download_benchmarks.py
@@ -126,6 +128,7 @@ python scripts/run_robustness.py
 python scripts/dataset_stats.py
 python scripts/finetune_seeds.py --seeds 1 2     # optional, ~40 min per seed on a GPU
 python scripts/make_figures.py
+python scripts/export_results.py                  # daily_panel.csv + post_scores.parquet -> data/exports/
 ```
 
 Error annotation: `annotation/batch_model.csv` is an LLM pass over all 200 errors. To add human
@@ -154,6 +157,13 @@ On Google Colab, skip `requirements.txt` (keep Colab's own torch build) and run
 ## Getting the data
 
 There are two options.
+
+There are two GitHub releases:
+
+| release | contents | use it for |
+|---|---|---|
+| [`data-v1`](https://github.com/hagarwal05/stocktwits-sentiment-leadlag/releases/tag/data-v1) | processed inputs: posts, panel counts, extractor train/dev, prices, events (617 MB) | running the pipeline (`fetch_data.py`) |
+| [`results-v1`](https://github.com/hagarwal05/stocktwits-sentiment-leadlag/releases/tag/results-v1) | finished outputs: `daily_panel.csv`, `post_scores.parquet`, column guide | exploring the results without running anything |
 
 ### Option A: download the prepared data (recommended, ~1 min)
 
