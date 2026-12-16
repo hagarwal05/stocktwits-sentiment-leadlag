@@ -25,6 +25,23 @@ next-day direction prediction against price-only baselines.
 Why the data, timing and splits are set up the way they are is explained in
 [`docs/design.md`](docs/design.md).
 
+**Full results for your own analysis** (release
+[`results-v1`](https://github.com/hagarwal05/stocktwits-sentiment-leadlag/releases/tag/results-v1)):
+- `daily_panel.csv`, 7.6 MB: every ticker-day 2019-2022 with returns, post counts, tags and each
+  model's daily sentiment.
+- `post_scores.parquet`, 255 MB: every scored post with its tag and all four model scores.
+- Column descriptions are in `results-README.txt` in the same release.
+- `results/` in the repo holds the summary tables behind the write-up.
+
+**Sentiment models compared:**
+
+| name in the code | model |
+|---|---|
+| `finbert_ft` | `ProsusAI/finbert` fine-tuned on 2018 StockTwits Bullish/Bearish tags (this project) |
+| `finbert_zeroshot` | [`ProsusAI/finbert`](https://huggingface.co/ProsusAI/finbert), off the shelf |
+| `generic` | [`cardiffnlp/twitter-roberta-base-sentiment-latest`](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest), a general-purpose tweet sentiment model |
+| `vader` | VADER lexicon (`vaderSentiment` package) |
+
 ## Repository layout
 
 ```
@@ -47,6 +64,7 @@ scripts/
   download_*.py           rebuild the raw data from the original sources
   build_dataset.py        raw downloads -> data/processed/ + results/data_summary.csv
   dataset_stats.py        post lengths, vocabulary, tag rates, example posts with model scores
+  export_results.py       full daily panel + per-post scores as flat files (release results-v1)
   finetune_finbert.py     fine-tune the extractor (GPU recommended)
   finetune_seeds.py       rerun fine-tuning with more seeds (stability check)
   score_posts.py          score posts with any sentiment model
